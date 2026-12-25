@@ -147,7 +147,7 @@ flowchart TD
 | | DIN, BCLK, LRC/WS | GPIO14, GPIO32, GPIO33 |
 | Loa | Hai dây loa | SPK+ và SPK− của MAX98357A |
 
-### Bảng kết nối các chân ESP32
+### Bảng kết nối các linh kiện
 
 | Thiết bị | Chân linh kiện | Chân kết nối |
 | :--- | :--- | :--- |
