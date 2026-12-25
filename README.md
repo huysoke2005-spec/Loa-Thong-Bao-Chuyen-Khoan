@@ -178,7 +178,7 @@ flowchart TD
 
 
 
-### 2. Dashboard Node-RED V14.8.2
+### 2. Dashboard Node-RED
 
 Dashboard được bố trí thành các khu vực chính:
 
