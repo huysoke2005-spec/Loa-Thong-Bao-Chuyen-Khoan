@@ -41,7 +41,7 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | Nguồn DC 5V qua USB | 1 | Cấp điện cho ESP32 từ laptop. |
 | Vỏ in 3D | 1 bộ | Cố định linh kiện, màn hình và loa. |
 
-#### a. Hình ảnh linh kiện chính
+#### Hình ảnh linh kiện chính
 
 | 1. ESP32 Devkit V1 | 2. TFT ILI9341 2.4 inch | 3. OLED I2C 0.96 inch |
 | :---: | :---: | :---: |
@@ -51,7 +51,7 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | **7. Nút nhấn 4 chân** | **8. Pin Lipo 803040 3.7V** | **9. Module sạc và nâng áp** |
 | <img src="https://github.com/user-attachments/assets/7d6f8bfd-e6b3-4ed7-a559-c39d2e9015da" width="220" alt="NutNhan"> | <img src="https://github.com/user-attachments/assets/b38e3ca1-2a59-471b-bdf8-c57aa26e55a4" width="220" alt="PinLipo"> | <img src="https://github.com/user-attachments/assets/f7fb4c8e-550d-43f1-b7aa-7e10588a164a" width="220" alt="Machsac"> |
 
-#### b. Chức năng các nút nhấn
+#### Chức năng các nút nhấn
 
 | Nút | GPIO | Thao tác | Chức năng |
 | :---: | :---: | :---: | :--- |
