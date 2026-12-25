@@ -253,13 +253,13 @@ Dashboard được bố trí thành các khu vực chính:
 
 Mô hình đã kết hợp ESP32, cảm biến ánh sáng, màn hình, loa và các dịch vụ trên laptop để thông báo chuyển khoản bằng tiếng Việt, lưu trữ lịch sử và giám sát qua Node-RED Dashboard. Hệ thống cho thấy khả năng ứng dụng các giao thức IoT vào một nhu cầu thanh toán thực tế.
 
-**Hạn chế hiện tại:** cần laptop hoạt động để lấy dữ liệu, chạy Dashboard và tổng hợp giọng nói; cần Internet cho SePay và MQTT. Truy cập và điều khiển từ điện thoại giới hạn trong mạng Wi-Fi nội bộ. Đây là nguyên mẫu phục vụ học phần, chưa phải thiết bị thanh toán thương mại.
+**Hạn chế:** cần laptop hoạt động để lấy dữ liệu, chạy Dashboard và tổng hợp giọng nói; cần Internet cho SePay và MQTT. Truy cập và điều khiển từ điện thoại giới hạn trong mạng Wi-Fi nội bộ. Đây là nguyên mẫu phục vụ học phần, chưa phải thiết bị thanh toán thương mại.
 
 **Hướng phát triển:** chuyển các dịch vụ sang một máy chủ hoặc thiết bị độc lập, sử dụng MQTT Broker riêng có xác thực, thiết kế mạch tích hợp và đánh giá khả năng hoạt động ổn định trong thời gian dài.
 
 ## Video demo
 
-Video minh họa dự kiến gồm: kiểm tra loa và TFT, thực hiện các nút nhấn, quan sát BH1750 trên Dashboard, điều khiển từ điện thoại cùng Wi-Fi và quan sát dây nối qua mặt sau. Chỉ thêm liên kết video thật sau khi quay và kiểm tra không lộ thông tin thanh toán hoặc mã ghép nối.
+
 
 
 ## Tài liệu tham khảo
