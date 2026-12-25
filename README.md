@@ -129,6 +129,11 @@ flowchart TD
     P --> O
 ```
 
+## Giao Thức MQTT 
+
+<img alt="Flow" src="https://github.com/user-attachments/assets/fda18588-9d74-492c-926d-9dd57bffcb21" width="90%">
+
+
 ## Sơ đồ chân và đấu nối
 
 <img src="https://github.com/user-attachments/assets/89ba8858-3f16-4917-bc6c-4d3e3d033d0d" alt="SoDo"  width="90%">
