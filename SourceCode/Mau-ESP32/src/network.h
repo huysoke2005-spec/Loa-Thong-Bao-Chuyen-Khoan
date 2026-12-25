@@ -35,7 +35,7 @@ void onEvent(void *, esp_event_base_t, int32_t kind, void *eventData) {
       break;
     case MQTT_EVENT_ERROR:
       phase = Phase::Failed;
-      Serial.println("[MQTT] Loi ket noi. Kiem tra Internet, gio va cong 8886.");
+      Serial.println("[MQTT] Loi ket noi. Kiem tra Internet, gio va cong 8883.");
       break;
     default: break;
   }

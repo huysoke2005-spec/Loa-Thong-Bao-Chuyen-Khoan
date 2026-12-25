@@ -31,7 +31,7 @@ inline bool dark(int x,int y){int k=y*side+x;return bits[k/8] & (128>>(k%%8));}
 def save(dir,uid,num):
     require(not PRIVATE.exists(),'Đã có thư mục Rieng. Không ghi đè, dùng 2-Khoi-dong.cmd.')
     w=dir/'include/wifi_config.h';b=dir/'include/broker_config.h'
-    require(w.is_file() and b.is_file() and b'mqtts://test.mosquitto.org:8886' in b.read_bytes(),'Chọn đúng thư mục ESP32 V13 đang dùng.')
+    require(w.is_file() and b.is_file() and any(u in b.read_bytes() for u in (b'mqtts://broker.emqx.io:8883', b'mqtts://test.mosquitto.org:8886')),'Chọn đúng thư mục ESP32 V13 đang dùng.')
     require(ROOT!=dir and ROOT not in dir.parents and dir not in ROOT.parents,'Giải nén V14 ra thư mục mới, ngoài dự án cũ.')
     keys={k:secrets.token_hex(32) for k in ('dashboard','voice','key')}
     keys.update(account=binding(uid,num),tail=num[-4:],topic='loa-mb/lab/'+secrets.token_hex(16)+'/lux')
