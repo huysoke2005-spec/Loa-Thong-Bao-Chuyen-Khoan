@@ -230,7 +230,7 @@ Dashboard được bố trí thành các khu vực chính:
 - Xác định giao dịch có giá trị lớn nhất, nhỏ nhất và khung giờ có nhiều giao dịch nhất.
 - Hiển thị biểu đồ thống kê số tiền theo thời gian.
 
-<img width="600" alt="5" src="https://github.com/user-attachments/assets/755eb9ee-c1c4-4f15-9761-a65921b46565" />
+<img width="800" alt="5" src="https://github.com/user-attachments/assets/755eb9ee-c1c4-4f15-9761-a65921b46565" />
 
 
 **5. Quản lý lịch sử giao dịch**
@@ -246,7 +246,7 @@ Dashboard được bố trí thành các khu vực chính:
 - Hiển thị các hoạt động gần đây của hệ thống.
 - Hỗ trợ kết nối điện thoại bằng mã QR và mã ghép nối để giám sát, điều khiển loa trong cùng mạng Wi-Fi.
 
-<img width="350" alt="7" src="https://github.com/user-attachments/assets/02b37cb4-c30b-49fe-b603-fb67dd3c697f" />
+<img width="700" alt="7" src="https://github.com/user-attachments/assets/02b37cb4-c30b-49fe-b603-fb67dd3c697f" />
 
 
 ## Kết luận và hướng phát triển
