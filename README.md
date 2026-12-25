@@ -67,7 +67,7 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | Python | Lấy giao dịch qua HTTPS, xử lý thông tin tiền vào và ghi dữ liệu vào SQLite. |
 | SQLite | Lưu lịch sử giao dịch, hỗ trợ tra cứu, thống kê và lưu các lần chốt ngày. |
 | Node-RED | Kết nối dữ liệu với ESP32, xử lý lệnh điều khiển và trạng thái qua mạng nội bộ; nhận dữ liệu cảm biến qua MQTT. |
-| Dashboard Node-RED | Sử dụng `node-red-dashboard 3.6.6` kết hợp giao diện tùy chỉnh; hiển thị doanh thu hôm nay, lịch sử, thống kê, biểu đồ độ rọi và trạng thái thiết bị. Hỗ trợ tìm kiếm, lọc dữ liệu, xuất Excel và điều khiển loa. |
+| Dashboard Node-RED | Hiển thị doanh thu hôm nay, lịch sử giao dịch, thống kê, biểu đồ độ rọi và trạng thái thiết bị. Hỗ trợ tìm kiếm, lọc dữ liệu, xuất Excel và điều khiển loa. |
 | MQTT Broker online | Mosquitto qua MQTT/TLS (cổng 8886); trung chuyển bản tin độ rọi từ ESP32 đến Node-RED. |
 | Piper TTS | Tổng hợp tiếng Việt trên laptop (mô hình `vi_VN-vais1000-medium`); dịch vụ giọng nói truyền dữ liệu PCM đến ESP32 qua TCP nội bộ. |
 
