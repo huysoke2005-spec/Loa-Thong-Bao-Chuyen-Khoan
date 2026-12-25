@@ -198,6 +198,38 @@ Dashboard được bố trí thành các khu vực chính:
 
 <img alt="DB2" src="https://github.com/user-attachments/assets/73d72e93-b865-4b2b-ba23-e54a2a79496e" width="90%">
 
+#### Các chức năng của Dashboard
+
+**1. Tổng quan**
+- Hiển thị số tiền và thời gian của giao dịch gần nhất.
+- Cho phép nghe lại thông báo chuyển khoản.
+- Hiển thị tổng số tiền nhận được trong ngày, số lượng giao dịch và so sánh với ngày hôm trước.
+- Hỗ trợ đọc tổng doanh thu bằng giọng nói và lưu bản chốt ngày.
+
+**2. Điều khiển thiết bị**
+- Theo dõi trạng thái hoạt động của loa.
+- Điều chỉnh âm lượng từ 0% đến 100%.
+- Điều chỉnh độ sáng màn hình TFT theo 4 chế độ: Tự động, Thấp, Vừa và Cao.
+
+**3. Giám sát cảm biến ánh sáng**
+- Hiển thị độ rọi môi trường (lux) đo được từ cảm biến BH1750 qua MQTT Broker EMQX.
+- Biểu diễn sự thay đổi độ rọi theo thời gian bằng đồng hồ đo và biểu đồ đường.
+- Cho phép lựa chọn khoảng thời gian theo dõi: 1 phút, 5 phút, 15 phút, 30 phút và 1 giờ.
+
+**4. Thống kê giao dịch**
+- Thống kê tổng số tiền và số lượng giao dịch theo ngày, tuần, tháng hoặc toàn bộ thời gian đã lưu.
+- Xác định giao dịch có giá trị lớn nhất, nhỏ nhất và khung giờ có nhiều giao dịch nhất.
+- Hiển thị biểu đồ thống kê số tiền theo thời gian.
+
+**5. Quản lý lịch sử giao dịch**
+- Hiển thị danh sách các giao dịch đã được ghi nhận từ SePay.
+- Tìm kiếm theo mã giao dịch, số tiền và lọc theo khoảng giá trị.
+- Cho phép nghe lại từng giao dịch và xuất dữ liệu đã lọc ra tệp Excel.
+
+**6. Giám sát kết nối**
+- Theo dõi trạng thái kết nối của loa ESP32, MQTT và SePay.
+- Hiển thị các hoạt động gần đây của hệ thống.
+- Hỗ trợ kết nối điện thoại bằng mã QR và mã ghép nối để giám sát, điều khiển loa trong cùng mạng Wi-Fi.
 
 ## Kết luận và hướng phát triển
 
