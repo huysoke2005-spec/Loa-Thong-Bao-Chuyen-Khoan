@@ -103,23 +103,6 @@ BH1750 đo độ rọi môi trường và gửi số đo cho ESP32 qua I²C. ESP
 
 <img src="images/so-do-khoi.png" alt="Sơ đồ khối hệ thống loa chuyển khoản ESP32" width="100%">
 
-
-#### Các giao thức truyền thông
-
-| Giao thức | Đường truyền | Mục đích |
-| :--- | :--- | :--- |
-| HTTPS | SePay Live ↔ Python | Truy vấn dữ liệu giao dịch từ dịch vụ SePay. |
-| MQTT | ESP32 → Broker online → Node-RED | Gửi độ rọi của cảm biến BH1750. |
-| UDP | Node-RED ↔ ESP32 (Wi-Fi nội bộ) | Truyền dữ liệu giao dịch, lệnh điều khiển và phản hồi trạng thái. |
-| TCP | ESP32 ↔ dịch vụ Piper (laptop) | Gửi yêu cầu đọc, nhận dữ liệu âm thanh PCM. |
-| HTTP | Trình duyệt ↔ Dashboard | Giám sát và điều khiển trong mạng nội bộ. |
-| I²C | ESP32 ↔ BH1750 | Đọc độ rọi. |
-| SPI | ESP32 → TFT ILI9341 | Cập nhật nội dung hiển thị. |
-| PWM | ESP32 → chân LED TFT | Điều chỉnh độ sáng đèn nền. |
-| I²S | ESP32 → MAX98357A | Truyền tín hiệu âm thanh số. |
-
-**Lưu ý:** MQTT Broker chỉ phục vụ truyền dữ liệu cảm biến ánh sáng trong kiến trúc hiện tại. Dữ liệu giao dịch thực được xử lý trên laptop và gửi đến ESP32 qua mạng nội bộ, không gửi thông tin thanh toán qua broker MQTT công cộng.
-
 ### 2. Lưu đồ thuật toán tổng quát
 
 ```mermaid
