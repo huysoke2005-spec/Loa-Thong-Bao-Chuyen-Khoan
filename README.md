@@ -173,7 +173,7 @@ flowchart TD
 
 ### 1. Mô hình phần cứng
 
-<img src="https://github.com/user-attachments/assets/6541bdd6-b1da-4889-917d-69ca8733e35d" alt="MoHinh1" width="90%">
+<img src="https://github.com/user-attachments/assets/6541bdd6-b1da-4889-917d-69ca8733e35d" alt="MoHinh1" width="70%">
 
 
 
