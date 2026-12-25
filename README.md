@@ -30,22 +30,22 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 
 | Linh kiện | Số lượng | Chức năng |
 | :--- | :---: | :--- |
-| ESP32 DevKit V1 | 1 | Xử lý trung tâm, kết nối Wi-Fi và điều khiển ngoại vi. |
+| ESP32 Devkit V1 | 1 | Xử lý trung tâm, kết nối Wi-Fi và điều khiển ngoại vi. |
 | TFT ILI9341 2.4 inch | 1 | Hiển thị mã QR, thông tin ngân hàng, các giao dịch gần nhất, ngày giờ, âm lượng và độ sáng. |
 | MAX98357A | 1 | Nhận tín hiệu âm thanh số I²S và khuếch đại để phát qua loa. |
 | Loa 4 Ω – 3 W | 1 | Phát thông báo chuyển khoản và các lời đọc bằng tiếng Việt. |
 | BH1750 | 1 | Đo độ rọi môi trường, hỗ trợ điều chỉnh đèn nền tự động. |
 | Nút nhấn 4 chân | 5 | Điều khiển trực tiếp các chức năng của thiết bị. |
 | Điện trở 1 kΩ | 1 | Mắc nối tiếp giữa GPIO5 và chân LED của module TFT trong mô hình. |
-| Breadboard và dây Dupont | 1 bộ | Kết nối linh kiện, thuận tiện tháo lắp và kiểm tra. |
+| Breadboard và dây Dupont | 1 bộ | Kết nối linh kiện, thuận tiện tháo lắp và kiểm tra. | 
 
 #### Hình ảnh linh kiện
 
-| 1. ESP32 Devkit V1 | 2. TFT ILI9341 2.4 inch | **3. BH1750 GY-302** | **4. Module MAX98357A** |
+| **1. ESP32 Devkit V1 **| **2. TFT ILI9341 2.4 inch** | **3. BH1750 GY-302** | **4. Module MAX98357A** |
 | :---: | :---: | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/17ba51f1-1d18-4823-a3a3-2cb74f1aa5f9" width="220" alt="ESP32"> | <img src="https://github.com/user-attachments/assets/5249714f-3d61-497d-b4d7-77f7870ee992" width="220" alt="TFT"> | <img src="https://github.com/user-attachments/assets/3459dceb-3d8b-4f52-9411-4d49602839ef" width="220" alt="BH1750"> | <img src="https://github.com/user-attachments/assets/dd238bcb-eb12-488d-a36b-2bf195c1104b" width="220" alt="MAX"> |
 | **5. Loa 4Ω 3W** | **6. Nút nhấn 4 chân** | **7. Điện trở 1 kΩ** | **8. Dây Dupont** |
-| <img src="https://github.com/user-attachments/assets/084d9cc6-7cc1-44ea-a327-5b5a5fc529cc" width="220" alt="LOA"> | <img src="https://github.com/user-attachments/assets/7d6f8bfd-e6b3-4ed7-a559-c39d2e9015da" width="220" alt="NutNhan"> | <img src="https://github.com/user-attachments/assets/67d563f2-e46e-4b03-8e0d-2a29a36c8832" width="220" alt="DienTro"> | <img src="https://github.com/user-attachments/assets/2702fddb-9880-4850-9529-fb5055799507" width="220" alt="Dupont"> |
+| <img src="https://github.com/user-attachments/assets/084d9cc6-7cc1-44ea-a327-5b5a5fc529cc" width="220" alt="LOA"> | <img src="https://github.com/user-attachments/assets/7d6f8bfd-e6b3-4ed7-a559-c39d2e9015da" width="220" alt="NutNhan"> | <img src="https://github.com/user-attachments/assets/67d563f2-e46e-4b03-8e0d-2a29a36c8832" width="220" alt="DienTro"> | <img src="https://github.com/user-attachments/assets/2702fddb-9880-4850-9529-fb5055799507" width="220" alt="Dupont"> | 
 
 #### Chức năng các nút nhấn
 
@@ -107,7 +107,7 @@ BH1750 đo độ rọi môi trường và gửi số đo cho ESP32 qua I²C. ESP
 
 ```mermaid
 flowchart TD
-    A([Bắt đầu]) --> B["Khởi tạo ESP32, TFT, BH1750 và các nút"]
+    A(["Bắt đầu"]) --> B["Khởi tạo ESP32, TFT, MAX98357A, BH1750 và 5 nút"]  
     B --> C["Kết nối Wi-Fi, MQTT và dịch vụ trên laptop"]
     C --> D["Python truy vấn giao dịch từ SePay"]
     D --> E{"Có giao dịch tiền vào mới hợp lệ?"}
@@ -129,13 +129,12 @@ flowchart TD
     P --> O
 ```
 
-## Giao Thức MQTT 
+## Giao thức MQTT và luồng Node-RED 
 
 <img alt="Flow" src="https://github.com/user-attachments/assets/fda18588-9d74-492c-926d-9dd57bffcb21" width="90%">
 
-
 ## Sơ đồ chân và đấu nối
-
+ 
 <img src="https://github.com/user-attachments/assets/89ba8858-3f16-4917-bc6c-4d3e3d033d0d" alt="SoDo"  width="90%">
 
 ### Bảng kết nối các linh kiện
@@ -279,17 +278,8 @@ https://github.com/user-attachments/assets/445fe024-aa09-4503-8a33-170b41ffd692
 2. **Hướng dẫn sử dụng module khuếch đại âm thanh MAX98357A:** Tham khảo nguyên lý hoạt động, kết nối I2S và đấu nối loa.  
    https://robojax.com/tutorial_view.php?id=938&lang=vi
 
-3. **Hướng dẫn sử dụng cảm biến ánh sáng BH1750:** Đọc dữ liệu cảm biến ánh sáng BH1750 và sơ đồ đầu nối.                           
+3. **Hướng dẫn sử dụng cảm biến ánh sáng BH1750:** Đọc dữ liệu cảm biến ánh sáng BH1750 và sơ đồ đấu nối.                  
    https://dongthoigian.net/esp32-do-anh-sang-bh1750-oled/
+
+
    
-
-   
-
-
-
-
-
-
-
-
-
