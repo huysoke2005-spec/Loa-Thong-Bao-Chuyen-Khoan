@@ -131,6 +131,9 @@ flowchart TD
 
 ## Sơ đồ chân và đấu nối
 
+<img src="https://github.com/user-attachments/assets/89ba8858-3f16-4917-bc6c-4d3e3d033d0d" alt="SoDo"  width="100%">
+
+
 ### Bảng kết nối các linh kiện
 
 | Thiết bị | Chân linh kiện | Chân kết nối |
