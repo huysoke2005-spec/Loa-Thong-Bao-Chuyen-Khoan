@@ -103,7 +103,6 @@ BH1750 đo độ rọi môi trường và gửi số đo cho ESP32 qua I²C. ESP
 
 <img src="images/so-do-khoi.png" alt="Sơ đồ khối hệ thống loa chuyển khoản ESP32" width="100%">
 
-<p align="center"><i>Hình 1. Sơ đồ khối hệ thống loa thông báo chuyển khoản sử dụng ESP32.</i></p>
 
 #### Các giao thức truyền thông
 
