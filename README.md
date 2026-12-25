@@ -203,7 +203,7 @@ Dashboard được bố trí thành các khu vực chính:
 - Hiển thị tổng số tiền nhận được trong ngày, số lượng giao dịch và so sánh với ngày hôm trước.
 - Hỗ trợ đọc tổng doanh thu bằng giọng nói và lưu bản chốt ngày.
 
-<img width="800" alt="8" src="https://github.com/user-attachments/assets/7db93bc0-8a8f-4c57-8fcb-91ed5eb69c10" />
+<img width="750" alt="8" src="https://github.com/user-attachments/assets/7db93bc0-8a8f-4c57-8fcb-91ed5eb69c10" />
 
 
 | Giao dịch hôm nay | Chốt ngày |
