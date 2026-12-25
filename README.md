@@ -68,8 +68,8 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | SQLite | Lưu lịch sử giao dịch, hỗ trợ tra cứu, thống kê và lưu các lần chốt ngày. |
 | Node-RED | Kết nối dữ liệu với ESP32, xử lý lệnh điều khiển và trạng thái qua mạng nội bộ; nhận dữ liệu cảm biến qua MQTT. |
 | Dashboard Node-RED | Hiển thị doanh thu hôm nay, lịch sử giao dịch, thống kê, biểu đồ độ rọi và trạng thái thiết bị. Hỗ trợ tìm kiếm, lọc dữ liệu, xuất Excel và điều khiển loa. |
-| MQTT Broker online | Mosquitto qua MQTT/TLS (cổng 8886); trung chuyển dữ liệu độ rọi từ ESP32 đến Node-RED. |
-| Piper TTS | Tổng hợp tiếng Việt trên laptop, dịch vụ giọng nói truyền dữ liệu PCM đến ESP32 qua TCP nội bộ. |
+| MQTT Broker online | EMQX (broker.emqx.io) qua MQTT/TLS cổng 8883; trung chuyển dữ liệu độ rọi từ ESP32 đến Node-RED. |
+| Piper TTS | Tổng hợp giọng đọc tiếng Việt trên laptop và truyền dữ liệu PCM đến ESP32 qua TCP nội bộ. |
 
 ### 3. Nguyên lý hoạt động 
 
