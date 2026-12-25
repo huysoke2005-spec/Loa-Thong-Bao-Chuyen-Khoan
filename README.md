@@ -2,6 +2,8 @@
 > **Đề tài cuối kỳ môn học:** Phát triển ứng dụng IoT  
 > **Giảng viên hướng dẫn:** TS. Nguyễn Anh Tuấn  
 > **Sinh viên thực hiện:** Lã Quốc Huy - 23001609
+> **Trường:** Trường Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội  
+
 
 ## Đặt vấn đề
 ### 1. Nhu cầu thực tế
