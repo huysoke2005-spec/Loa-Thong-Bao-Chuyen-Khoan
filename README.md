@@ -147,8 +147,47 @@ flowchart TD
 | | DIN, BCLK, LRC/WS | GPIO14, GPIO32, GPIO33 |
 | Loa | Hai dây loa | SPK+ và SPK− của MAX98357A |
 
-Các chân cảm ứng của TFT, SD/GAIN của MAX98357A không sử dụng trong cách đấu đã chọn. Nối chung GND các module; không nối chung VIN với 3V3. Hai dây loa phải nối vào cặp ngõ ra SPK+/SPK−; không nối một cực loa về GND. Khi tháo lắp cần ngắt nguồn USB và đối chiếu tên chân trên từng module thật.
+### Bảng kết nối các chân ESP32
 
+| Thiết bị | Chân linh kiện | Chân kết nối |
+| :--- | :--- | :--- |
+| **TFT ILI9341 2.4 inch** | VCC | 3V3 |
+| | GND | GND |
+| | CS | D27 |
+| | RESET | D26 |
+| | DC | D25 |
+| | SDI (MOSI) | D23 |
+| | SCK | D18 |
+| | LED | D5 qua điện trở 1 kΩ |
+| | SDO (MISO) | D19 |
+| **BH1750 (GY-302)** | VCC | 3V3 |
+| | GND | GND |
+| | SCL | D22 |
+| | SDA | D21 |
+| | ADDR | GND |
+| **MAX98357A** | VIN | VIN (5V) |
+| | GND | GND |
+| | DIN | D14 |
+| | BCLK | D32 |
+| | LRC | D33 |
+| **Loa 4 Ω – 3 W** | Cực dương (+) | SPK+ của MAX98357A |
+| | Cực âm (-) | SPK- của MAX98357A |
+| **Nút 1 – Nghe lại** | Tín hiệu | D13 |
+| | Tiếp điểm còn lại | GND |
+| **Nút 2 – Tăng âm lượng** | Tín hiệu | RX2 (GPIO16) |
+| | Tiếp điểm còn lại | GND |
+| **Nút 3 – Giảm âm lượng** | Tín hiệu | TX2 (GPIO17) |
+| | Tiếp điểm còn lại | GND |
+| **Nút 4 – Độ sáng** | Tín hiệu | D4 |
+| | Tiếp điểm còn lại | GND |
+| **Nút 5 – Đọc tổng ngày** | Tín hiệu | D15 |
+| | Tiếp điểm còn lại | GND |
+
+**Lưu ý:**
+- ESP32 được cấp nguồn 5 V qua cổng USB từ laptop.
+- Tất cả các module sử dụng GND chung.
+- Các chân cảm ứng của TFT và chân SD, GAIN của MAX98357A không sử dụng.
+- Hai cực loa nối trực tiếp vào SPK+ và SPK- của MAX98357A, không nối về GND.
 ## Cấu trúc repository
 
 ```text
