@@ -62,7 +62,7 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 
 | Thành phần | Chức năng |
 | :--- | :--- |
-| Visual Studio Code + PlatformIO | Phát triển, biên dịch và nạp firmware ESP32 bằng C/C++, Arduino framework. |
+| VSCode + PlatformIO | Phát triển, biên dịch và nạp firmware ESP32 bằng C/C++, Arduino framework. |
 | SePay Live API | Cung cấp dữ liệu giao dịch của tài khoản ngân hàng đã kết nối. |
 | Python | Lấy giao dịch qua HTTPS, xử lý thông tin tiền vào và ghi dữ liệu vào SQLite. |
 | SQLite | Lưu lịch sử giao dịch, hỗ trợ tra cứu, thống kê và lưu các lần chốt ngày. |
