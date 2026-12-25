@@ -203,9 +203,9 @@ Dashboard được bố trí thành các khu vực chính:
 - Hiển thị tổng số tiền nhận được trong ngày, số lượng giao dịch và so sánh với ngày hôm trước.
 - Hỗ trợ đọc tổng doanh thu bằng giọng nói và lưu bản chốt ngày.
 
-| 1. ESP32 Devkit V1 | 2. TFT ILI9341 2.4 inch |
+| Giao dịch hôm nay | Chốt ngày |
 | :---: | :---: |
-| <img alt="1" src="https://github.com/user-attachments/assets/21c1ee8f-956a-4c74-b2dc-2d52107bae20" width="220"> | <img alt="2" src="https://github.com/user-attachments/assets/599695aa-206e-4144-b4c1-6e3ee27c93ad"  width="220"> |
+| <img alt="1" src="https://github.com/user-attachments/assets/21c1ee8f-956a-4c74-b2dc-2d52107bae20" width="350"> | <img alt="2" src="https://github.com/user-attachments/assets/599695aa-206e-4144-b4c1-6e3ee27c93ad"  width="350"> |
 
 **2. Điều khiển thiết bị**
 - Theo dõi trạng thái hoạt động của loa.
