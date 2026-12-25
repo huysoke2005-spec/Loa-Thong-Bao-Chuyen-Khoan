@@ -129,8 +129,6 @@ flowchart TD
     P --> O
 ```
 
-Ba nhánh giao dịch, cảm biến và điều khiển hoạt động lặp lại; lưu đồ mô tả logic tổng quát chứ không phải một luồng thực thi tuần tự duy nhất.
-
 ## Sơ đồ chân và đấu nối
 
 <img src="images/so-do-chan.png" alt="Sơ đồ nối dây ESP32, TFT, MAX98357A, BH1750 và năm nút nhấn" width="100%">
