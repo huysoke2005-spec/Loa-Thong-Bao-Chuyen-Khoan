@@ -212,10 +212,15 @@ Dashboard được bố trí thành các khu vực chính:
 - Điều chỉnh âm lượng từ 0% đến 100%.
 - Điều chỉnh độ sáng màn hình TFT theo 4 chế độ: Tự động, Thấp, Vừa và Cao.
 
+<img width="350" alt="3" src="https://github.com/user-attachments/assets/80be6273-7d00-44ae-b4eb-b7e03d6e2c46" />
+
 **3. Giám sát cảm biến ánh sáng**
 - Hiển thị độ rọi môi trường (lux) đo được từ cảm biến BH1750 qua MQTT Broker EMQX.
 - Biểu diễn sự thay đổi độ rọi theo thời gian bằng đồng hồ đo và biểu đồ đường.
 - Cho phép lựa chọn khoảng thời gian theo dõi: 1 phút, 5 phút, 15 phút, 30 phút và 1 giờ.
+
+<img width="350" alt="4" src="https://github.com/user-attachments/assets/5605cb20-13f6-45ca-ae6d-c1e63f9d42f1" />
+
 
 **4. Thống kê giao dịch**
 - Thống kê tổng số tiền và số lượng giao dịch theo ngày, tuần, tháng hoặc toàn bộ thời gian đã lưu.
