@@ -246,7 +246,7 @@ Dashboard được bố trí thành các khu vực chính:
 - Hiển thị các hoạt động gần đây của hệ thống.
 - Hỗ trợ kết nối điện thoại bằng mã QR và mã ghép nối để giám sát, điều khiển loa trong cùng mạng Wi-Fi.
 
-<img width="700" alt="7" src="https://github.com/user-attachments/assets/02b37cb4-c30b-49fe-b603-fb67dd3c697f" />
+<img width="600" alt="7" src="https://github.com/user-attachments/assets/02b37cb4-c30b-49fe-b603-fb67dd3c697f" />
 
 
 ## Kết luận và hướng phát triển
