@@ -180,9 +180,6 @@ flowchart TD
 
 <img src="https://github.com/user-attachments/assets/6541bdd6-b1da-4889-917d-69ca8733e35d" alt="MoHinh1" width="50%">
 
-
-
-
 ### 2. Dashboard Node-RED
 
 Dashboard được bố trí thành các khu vực chính:
@@ -205,6 +202,10 @@ Dashboard được bố trí thành các khu vực chính:
 - Cho phép nghe lại thông báo chuyển khoản.
 - Hiển thị tổng số tiền nhận được trong ngày, số lượng giao dịch và so sánh với ngày hôm trước.
 - Hỗ trợ đọc tổng doanh thu bằng giọng nói và lưu bản chốt ngày.
+
+| 1. ESP32 Devkit V1 | 2. TFT ILI9341 2.4 inch |
+| :---: | :---: |
+| <img alt="1" src="https://github.com/user-attachments/assets/21c1ee8f-956a-4c74-b2dc-2d52107bae20" width="220"> | <img alt="2" src="https://github.com/user-attachments/assets/599695aa-206e-4144-b4c1-6e3ee27c93ad"  width="220"> |
 
 **2. Điều khiển thiết bị**
 - Theo dõi trạng thái hoạt động của loa.
