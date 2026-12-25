@@ -227,15 +227,24 @@ Dashboard được bố trí thành các khu vực chính:
 - Xác định giao dịch có giá trị lớn nhất, nhỏ nhất và khung giờ có nhiều giao dịch nhất.
 - Hiển thị biểu đồ thống kê số tiền theo thời gian.
 
+<img width="600" alt="5" src="https://github.com/user-attachments/assets/755eb9ee-c1c4-4f15-9761-a65921b46565" />
+
+
 **5. Quản lý lịch sử giao dịch**
 - Hiển thị danh sách các giao dịch đã được ghi nhận từ SePay.
 - Tìm kiếm theo mã giao dịch, số tiền và lọc theo khoảng giá trị.
 - Cho phép nghe lại từng giao dịch và xuất dữ liệu đã lọc ra tệp Excel.
 
+<img width="800" alt="6" src="https://github.com/user-attachments/assets/f73358bb-c223-443f-8fbd-e33ab9cdde99" />
+
+
 **6. Giám sát kết nối**
 - Theo dõi trạng thái kết nối của loa ESP32, MQTT và SePay.
 - Hiển thị các hoạt động gần đây của hệ thống.
 - Hỗ trợ kết nối điện thoại bằng mã QR và mã ghép nối để giám sát, điều khiển loa trong cùng mạng Wi-Fi.
+
+<img width="350" alt="7" src="https://github.com/user-attachments/assets/02b37cb4-c30b-49fe-b603-fb67dd3c697f" />
+
 
 ## Kết luận và hướng phát triển
 
