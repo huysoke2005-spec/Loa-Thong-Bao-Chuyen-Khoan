@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/dbe16dab-8527-4e29-94b1-7d96546d14bf
-
 # LOA THÔNG BÁO CHUYỂN KHOẢN SỬ DỤNG ESP32
 
 > **Đề tài cuối kỳ môn học:** Phát triển ứng dụng IoT  
