@@ -182,14 +182,12 @@ flowchart TD
 
 Dashboard được bố trí thành các khu vực chính:
 
-| Khu vực | Nội dung hiển thị hoặc điều khiển |
+| Khu vực | Nội dung hiển thị hoặc điều khiển | 
 | :--- | :--- |
-| Tổng quan | Doanh thu hôm nay, số giao dịch, trạng thái Loa/MQTT/SePay, âm lượng, độ sáng, bảy hoạt động mới nhất. |
-| Ánh sáng | Đồng hồ độ rọi (lux), biểu đồ thay đổi ánh sáng và độ sáng màn hình. |
-| Thống kê | Tổng tiền, số giao dịch, giao dịch lớn nhất, nhỏ nhất, khung giờ nhiều giao dịch nhất và bộ lọc thời gian. |
-| Giao dịch | Lịch sử, tìm theo mã giao dịch hoặc số tiền, chốt ngày và xuất Excel. |
-
-*Ảnh giao diện Dashboard đang chạy và video demo hoàn chỉnh được bổ sung sau khi kiểm tra, che dữ liệu giao dịch và mã ghép nối cá nhân.*
+| Tổng quan | Giao dịch gần nhất, doanh thu hôm nay, số giao dịch, trạng thái thiết bị, âm lượng, độ sáng và hoạt động gần đây. |
+| Ánh sáng | Đồng hồ độ rọi, biểu đồ thay đổi ánh sáng với các khoảng thời gian.|  
+| Thống kê | Tổng số tiền, số giao dịch, giao dịch lớn nhất, nhỏ nhất, khung giờ nhiều giao dịch nhất và bộ lọc thời gian. |
+| Giao dịch | Lịch sử giao dịch, tìm kiếm mã giao dịch hoặc số tiền và xuất Excel. |
 
 ### 3. Kết quả kiểm thử
 
