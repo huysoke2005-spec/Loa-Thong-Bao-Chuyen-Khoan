@@ -173,13 +173,10 @@ flowchart TD
 
 ### 1. Mô hình phần cứng
 
-Vỏ được thiết kế theo bản R1.1 (kích thước danh định 95 × 85 × 125 mm), gồm thân vỏ hở lưng, nóc, nẹp giữ 5 nút nhấn và hai kẹp loa. Mặt trước bố trí TFT và lưới loa; mặt trên bố trí nút nhấn và cảm biến BH1750. Mặt sau để hở nhằm thuận tiện kiểm tra và trình diễn dây nối.
+<img src="https://github.com/user-attachments/assets/6541bdd6-b1da-4889-917d-69ca8733e35d" alt="MoHinh1" width="90%">
 
-| Bản thiết kế và bố trí linh kiện | Ảnh thực tế trong quá trình lắp màn hình |
-| :---: | :---: |
-| <img src="images/mo-hinh-r1.1.png" width="510" alt="Minh họa thiết kế vỏ R1.1"> | <img src="images/lap-tft-thuc-te.webp" width="270" alt="Ảnh lắp đặt TFT trên vỏ in 3D"> |
 
-*Mô hình 3D là hình minh họa thiết kế; ảnh bên phải ghi lại bước lắp TFT, không phải ảnh chụp toàn bộ thiết bị đã hoàn thiện.*
+
 
 ### 2. Dashboard Node-RED V14.8.2
 
