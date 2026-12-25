@@ -6,23 +6,23 @@
 > **Trường:** Đại học Khoa học Tự nhiên, Đại học Quốc gia Hà Nội  
 
 ## Đặt vấn đề
+
 ### 1. Nhu cầu thực tế
-Ngày nay, thanh toán bằng mã QR đã trở thành phương thức phổ biến tại các cửa hàng, quán ăn và các điểm bán lớn nhỏ nhờ sự tiện lợi và nhanh chóng. Tuy nhiên, việc xác nhận giao dịch vẫn gặp một số khó khăn như người bán phải thường xuyên kiểm tra điện thoại, dễ bỏ sót thông báo khi đông khách và mất thời gian đối chiếu số tiền nhận được. Việc khách hàng đưa ảnh chụp giao dịch cũng chưa đủ để xác nhận tiền đã vào tài khoản của người bán.
 
-Những vấn đề trên đặt ra nhu cầu xây dựng một thiết bị thông báo chuyển khoản tự động với các chức năng:
+Ngày nay, thanh toán bằng mã QR đã trở thành phương thức phổ biến tại các cửa hàng, quán ăn và các điểm bán lẻ nhờ sự tiện lợi và nhanh chóng. Tuy nhiên, việc xác nhận giao dịch vẫn gặp một số khó khăn như người bán phải thường xuyên kiểm tra điện thoại, dễ bỏ sót thông báo khi đông khách và mất thời gian đối chiếu số tiền nhận được. Việc khách hàng cung cấp ảnh chụp giao dịch cũng chưa đủ để xác nhận tiền đã thực sự vào tài khoản của người bán.
 
-- **Thông báo tiền vào bằng giọng nói**: Phát số tiền đã nhận bằng tiếng Việt khi hệ thống tiếp nhận thông tin giao dịch, giúp người bán nhận biết mà không cần liên tục kiểm tra điện thoại.
+Những vấn đề trên đặt ra nhu cầu xây dựng một thiết bị thông báo chuyển khoản tự động với các chức năng chính:
 
-- **Hiển thị thông tin thanh toán**: Cung cấp mã QR và thông tin tài khoản trên màn hình phía trước, hiển thị giao dịch gần nhất và trạng thái thiết bị trên màn hình phía sau.
-
-- **Theo dõi và điều khiển từ xa**: Sử dụng Node-RED Dashboard để xem lịch sử giao dịch, theo dõi trạng thái và điều chỉnh các chức năng của thiết bị từ máy tính hoặc điện thoại.
-
-- **Thích ứng với điều kiện sử dụng**: Điều chỉnh độ sáng theo cảm biến ánh sáng, hỗ trợ các nút nhấn và sử dụng nguồn pin để thuận tiện bố trí tại quầy.
+- **Thông báo tiền vào bằng giọng nói:** Tự động phát thông báo số tiền đã nhận bằng tiếng Việt khi hệ thống ghi nhận giao dịch chuyển khoản thành công.
+- **Hiển thị thông tin thanh toán:** Hiển thị mã QR, thông tin tài khoản, các giao dịch gần nhất, ngày giờ và trạng thái thiết bị trên màn hình TFT.
+- **Giám sát và điều khiển:** Sử dụng Node-RED Dashboard để theo dõi lịch sử giao dịch, thống kê doanh thu và điều khiển thiết bị từ máy tính hoặc điện thoại trong cùng mạng Wi-Fi.
+- **Thích ứng với điều kiện sử dụng:** Tự động điều chỉnh độ sáng màn hình theo ánh sáng môi trường và hỗ trợ điều khiển trực tiếp thông qua các nút nhấn.
 
 ### 2. Nguồn cảm hứng cho dự án
-Ý tưởng xuất phát từ nhu cầu vừa phục vụ khách hàng vừa theo dõi thanh toán của người bán. Khi cửa hàng đông khách, việc phải dừng công việc để mở điện thoại kiểm tra từng giao dịch sẽ gây bất tiện. Một thiết bị thông báo bằng giọng nói kết hợp hiển thị số tiền có thể hỗ trợ người bán tiếp nhận thông tin nhanh chóng và đối chiếu thanh toán thuận tiện hơn.
 
-Bên cạnh đó, đề tài xuất phát từ việc giải quyết một nhu cầu thực tế vận dụng kiến thức hệ thống nhúng và IoT. Việc kết hợp ESP32, màn hình, loa và cảm biến với giao thức MQTT và Node-RED sẽ tạo cơ hội để tìm hiểu một hệ thống hoàn chỉnh, từ tiếp nhận dữ liệu qua Internet đến xử lý, hiển thị và điều khiển phần cứng. Qua đó, em hướng tới tự thiết kế và lập trình một mô hình có tính ứng dụng, phù hợp với phạm vi học phần và có khả năng mở rộng.
+Ý tưởng xuất phát từ nhu cầu thực tế của người bán khi phải vừa phục vụ khách hàng, vừa theo dõi các giao dịch thanh toán. Đặc biệt, vào những thời điểm đông khách, việc liên tục sử dụng điện thoại để kiểm tra giao dịch có thể gây bất tiện và làm gián đoạn quá trình phục vụ.
+
+Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển khoản bằng giọng nói kết hợp hiển thị trực quan và quản lý giao dịch tập trung, giúp người bán tiếp nhận thông tin nhanh chóng và đối chiếu thanh toán thuận tiện hơn.
 
 ## Nội dung chính
 
