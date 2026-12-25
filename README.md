@@ -158,16 +158,16 @@ flowchart TD
 | | LRC | D33 |
 | **Loa 4 Ω – 3 W** | Cực dương (+) | SPK+ của MAX98357A |
 | | Cực âm (-) | SPK- của MAX98357A |
-| **Nút 1 – Nghe lại** | Tín hiệu | D13 |
-| | Tiếp điểm còn lại | GND |
-| **Nút 2 – Tăng âm lượng** | Tín hiệu | RX2 (GPIO16) |
-| | Tiếp điểm còn lại | GND |
-| **Nút 3 – Giảm âm lượng** | Tín hiệu | TX2 (GPIO17) |
-| | Tiếp điểm còn lại | GND |
-| **Nút 4 – Độ sáng** | Tín hiệu | D4 |
-| | Tiếp điểm còn lại | GND |
-| **Nút 5 – Đọc tổng ngày** | Tín hiệu | D15 |
-| | Tiếp điểm còn lại | GND |
+| **Nút 1 – Nghe lại** | Chân trên | D13 |
+| | Chân đối bên dưới | GND |
+| **Nút 2 – Tăng âm lượng** | Chân trên | RX2 (GPIO16) |
+| | Chân đối bên dưới | GND |
+| **Nút 3 – Giảm âm lượng** | Chân trên | TX2 (GPIO17) |
+| | Chân đối bên dưới | GND |
+| **Nút 4 – Độ sáng** | Chân trên | D4 |
+| | Chân đối bên dưới | GND |
+| **Nút 5 – Đọc tổng ngày** | Chân trên | D15 |
+| | Chân đối bên dưới | GND |
 
 **Lưu ý:**
 - ESP32 được cấp nguồn 5 V qua cổng USB từ laptop.
