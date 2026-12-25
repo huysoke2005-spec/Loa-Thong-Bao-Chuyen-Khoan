@@ -57,7 +57,6 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | 4 | 4 | Nhấn 1 lần | Đổi độ sáng: Tự động → Thấp → Vừa → Cao. |
 | 5 | 15 | Nhấn 1 lần | Đọc tổng số tiền nhận được trong ngày. |
 
-Các nút được nối về GND, hoạt động ở mức thấp khi nhấn. Chức năng đọc tổng sử dụng dữ liệu trong ngày, không phải tổng tất cả giao dịch trong lịch sử.
 
 ### 2. Phần mềm
 
