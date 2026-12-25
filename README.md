@@ -26,73 +26,20 @@ Bên cạnh đó, đề tài xuất phát từ việc giải quyết một nhu c
 
 ### 1. Phần cứng
 
-- **Vi điều khiển:** ESP32-WROOM-32, board 30 chân, xử lý dữ liệu, kết nối Wi-Fi và điều khiển các ngoại vi.
-- **Hệ thống hiển thị:**
-  - Màn hình TFT ILI9341 2.4 inch phía trước: Hiển thị mã QR thanh toán, tên người nhận và ngân hàng.
-  - Màn hình OLED I2C 0.96 inch phía sau: Hiển thị giao dịch gần nhất, trạng thái kết nối và mức âm lượng.
-- **Hệ thống âm thanh:**
-  - Module MAX98357A: Nhận dữ liệu âm thanh từ ESP32 qua giao tiếp I2S và khuếch đại tín hiệu.
-  - Loa 4 Ω, 3 W: Phát thông báo số tiền đã nhận bằng tiếng Việt.
-- **Cảm biến ánh sáng BH1750:** Đo độ rọi môi trường để tự động điều chỉnh độ sáng màn hình.
-- **Khối nguồn:** Pin LiPo 803040 3.7V 1000mAh kết hợp mạch sạc, bảo vệ pin và nâng áp 5V để cấp nguồn cho thiết bị.
-- **Linh kiện phụ trợ:** Tụ lọc nguồn, dây nối, đầu cắm, bo lắp ráp và vỏ thiết bị.
-- **Các nút nhấn:** Nghe lại, tăng âm lượng, giảm âm lượng, điều chỉnh độ sáng, thiết lập Wi-Fi và bật/tắt.
+| Linh kiện | Số lượng | Chức năng |
+| :--- | :---: | :--- |
+| ESP32 DevKit V1 (ESP32-WROOM-32, 30 chân) | 1 | Xử lý trung tâm, kết nối Wi-Fi và điều khiển ngoại vi. |
+| TFT ILI9341 2.4 inch (240 × 320) | 1 | Hiển thị mã QR, thông tin ngân hàng, các giao dịch gần nhất, ngày giờ, âm lượng và độ sáng. |
+| MAX98357A | 1 | Nhận tín hiệu âm thanh số I²S và khuếch đại để phát qua loa. |
+| Loa 4 Ω – 3 W | 1 | Phát thông báo chuyển khoản và các lời đọc bằng tiếng Việt. |
+| BH1750 (module GY-302) | 1 | Đo độ rọi môi trường, hỗ trợ điều chỉnh đèn nền tự động. |
+| Nút nhấn 4 chân | 5 | Điều khiển trực tiếp các chức năng của thiết bị. |
+| Điện trở 1 kΩ | 1 | Mắc nối tiếp giữa GPIO5 và chân LED của module TFT trong mô hình. |
+| Breadboard ZY-40, dây Dupont | 1 bộ | Kết nối linh kiện, thuận tiện tháo lắp và kiểm tra. |
+| Nguồn DC 5 V qua USB | 1 | Cấp điện cho ESP32 từ laptop. |
+| Vỏ in 3D R1.1 | 1 bộ | Cố định linh kiện, màn hình và loa; mặt sau để hở phục vụ trình diễn, quan sát dây nối. |
 
-  | Tên nút | Thao tác | Chức năng |
-  | :--- | :--- | :--- |
-  | **Nghe lại** | Nhấn 1 lần | Đọc lại giao dịch gần nhất |
-  | **Tăng âm lượng** | Nhấn 1 lần | Tăng âm lượng 1 mức, giới hạn mức tối đa |
-  | **Giảm âm lượng** | Nhấn 1 lần | Giảm âm lượng 1 mức, có thể về im lặng |
-  | **Độ sáng** | Nhấn 1 lần | 	Chuyển đổi lần lượt các chế độ: Tự động → Thấp → Vừa → Cao |
-  | **Thiết lập Wi-Fi** | Nhấn giữ 5 giây | Kích hoạt cổng cấu hình web để thiết lập mạng Wi-Fi bằng điện thoại |
-  | **Bật/Tắt** | Nhấn 1 lần | Chuyển giữa hoạt động và chế độ chờ. Khi chờ, tắt màn hình và ngừng phát âm thanh nhưng vẫn duy trì kết nối Wi-Fi/MQTT để tiếp nhận dữ liệu. |
-  
-### 2. Phần mềm
-
-- **Môi trường phát triển:** PlatformIO trên Visual Studio Code, sử dụng Arduino framework để lập trình ESP32 bằng C/C++.
-- **MQTT Broker online:** Trung gian trao đổi thông tin giao dịch, trạng thái thiết bị và lệnh điều khiển giữa ESP32 với Node-RED qua Internet.
-- **Node-RED:**
-  - Tiếp nhận thông tin tiền vào từ dịch vụ thông báo giao dịch thông qua webhook.
-  - Kiểm tra thông tin xác thực của yêu cầu, cấu trúc dữ liệu, tài khoản nhận và loại giao dịch tiền vào.
-  - Kiểm tra mã giao dịch để hạn chế thông báo trùng.
-  - Lưu lịch sử giao dịch và gửi thông tin đến ESP32 qua MQTT.
-- **Node-RED Dashboard:**
-  - Hiển thị giao dịch gần nhất, lịch sử và tổng số tiền đã ghi nhận trong khoảng thời gian lựa chọn.
-  - Theo dõi trạng thái kết nối, độ rọi, âm lượng và chế độ hoạt động.
-  - Điều chỉnh âm lượng, độ sáng, nghe lại giao dịch và chuyển chế độ chờ từ máy tính hoặc điện thoại.
-- **Xử lý âm thanh:** Lưu các đoạn âm thanh trong bộ nhớ flash của ESP32 và ghép để đọc số tiền, không sử dụng thẻ nhớ.
-
-### 3. Ý tưởng hoạt động
-
-- **Thanh toán và thông báo giao dịch:**
-  - Khách hàng quét mã QR trên màn hình phía trước để thực hiện chuyển khoản.
-  - Khi dịch vụ thông báo giao dịch ghi nhận tiền vào, dữ liệu được gửi đến Node-RED để xử lý và chuyển qua broker MQTT đến ESP32.
-  - Khi thiết bị ở chế độ hoạt động, ESP32 cập nhật màn hình và phát số tiền đã nhận bằng tiếng Việt. Việc quét QR không tự kích hoạt thông báo nhận tiền.
-  - Các giao dịch đến liên tiếp được đưa vào hàng đợi để phát lần lượt; mã giao dịch được kiểm tra nhằm hạn chế phát trùng.
-
-- **Hiển thị và điều chỉnh độ sáng:**
-  - Màn hình trước phục vụ khách hàng quét QR; màn hình sau giúp người bán theo dõi giao dịch và trạng thái thiết bị.
-  - Cảm biến BH1750 đo ánh sáng môi trường để hệ thống lựa chọn mức sáng phù hợp.
-  - Người dùng có thể chuyển giữa chế độ tự động và các mức sáng thủ công bằng nút nhấn hoặc Dashboard.
-
-- **Điều khiển tại thiết bị:**
-  - Nút nghe lại phát thông tin giao dịch gần nhất, có lời dẫn để phân biệt với giao dịch mới.
-  - Hai nút âm lượng cho phép tăng hoặc giảm mức âm thanh.
-  - Nút độ sáng chuyển lần lượt giữa chế độ tự động và ba mức sáng thủ công: thấp, vừa, cao.
-  - Nút thiết lập Wi-Fi mở cổng cấu hình mạng bằng điện thoại khi được nhấn giữ trong 5 giây.
-  - Nút bật/tắt chuyển thiết bị giữa hoạt động và chế độ chờ. Khi chờ, màn hình và âm thanh được tắt nhưng kết nối Wi-Fi/MQTT vẫn được duy trì; thiết bị không ngắt nguồn hoàn toàn. 
-  - Trong chế độ chờ, thiết bị vẫn tiếp nhận và lưu thông tin giao dịch nhưng không phát thông báo. Khi nhấn nút bật/tắt lần nữa, thiết bị trở lại hoạt động và hiển thị giao dịch gần nhất, không tự động phát lại các giao dịch nhận trong thời gian chờ. Người dùng có thể nhấn nút nghe lại để nghe giao dịch gần nhất.
-
-- **Giám sát và sử dụng từ xa:**
-  - Dữ liệu giao dịch và trạng thái được cập nhật trên Dashboard để người bán theo dõi bằng trình duyệt.
-  - Thiết bị sử dụng pin để bố trí linh hoạt tại quầy, trong phạm vi có Wi-Fi và Internet.
-  - Node-RED dự kiến chạy trên máy chủ online để hệ thống hoạt động không phụ thuộc vào laptop cá nhân.
-
-## Sơ đồ khối
-
-<img width="700" height="450" alt="SoDoKhoi" src="https://github.com/user-attachments/assets/2b20461f-f076-44ef-8a02-8cdf1a1f11fb" />
-
-## Linh kiện dự kiến
+#### Hình ảnh linh kiện chính
 
 | 1. ESP32 Devkit V1 | 2. TFT ILI9341 2.4 inch | 3. OLED I2C 0.96 inch |
 | :---: | :---: | :---: |
@@ -101,6 +48,65 @@ Bên cạnh đó, đề tài xuất phát từ việc giải quyết một nhu c
 | <img src="https://github.com/user-attachments/assets/3459dceb-3d8b-4f52-9411-4d49602839ef" width="220" alt="BH1750"> | <img src="https://github.com/user-attachments/assets/dd238bcb-eb12-488d-a36b-2bf195c1104b" width="220" alt="MAX"> | <img src="https://github.com/user-attachments/assets/084d9cc6-7cc1-44ea-a327-5b5a5fc529cc" width="220" alt="LOA"> |
 | **7. Nút nhấn 4 chân** | **8. Pin Lipo 803040 3.7V** | **9. Module sạc và nâng áp** |
 | <img src="https://github.com/user-attachments/assets/7d6f8bfd-e6b3-4ed7-a559-c39d2e9015da" width="220" alt="NutNhan"> | <img src="https://github.com/user-attachments/assets/b38e3ca1-2a59-471b-bdf8-c57aa26e55a4" width="220" alt="PinLipo"> | <img src="https://github.com/user-attachments/assets/f7fb4c8e-550d-43f1-b7aa-7e10588a164a" width="220" alt="Machsac"> |
+
+#### Chức năng các nút nhấn
+
+| Nút | GPIO | Thao tác | Chức năng |
+| :---: | :---: | :---: | :--- |
+| 1 | 13 | Nhấn 1 lần | Nghe lại giao dịch gần nhất. |
+| 2 | 16 | Nhấn 1 lần | Tăng âm lượng. |
+| 3 | 17 | Nhấn 1 lần | Giảm âm lượng. |
+| 4 | 4 | Nhấn 1 lần | Đổi độ sáng: Tự động → Thấp → Vừa → Cao. |
+| 5 | 15 | Nhấn 1 lần | Đọc tổng số tiền nhận được trong ngày. |
+
+Các nút được nối về GND, hoạt động ở mức thấp khi nhấn. Chức năng đọc tổng sử dụng dữ liệu trong ngày, không phải tổng tất cả giao dịch trong lịch sử.
+
+### 2. Phần mềm
+
+| Thành phần | Chức năng |
+| :--- | :--- |
+| Visual Studio Code + PlatformIO | Phát triển, biên dịch và nạp firmware ESP32 bằng C/C++, Arduino framework. |
+| SePay Live API | Cung cấp dữ liệu giao dịch của tài khoản ngân hàng đã kết nối. |
+| Python | Lấy giao dịch qua HTTPS, xử lý thông tin tiền vào và ghi dữ liệu vào SQLite. |
+| SQLite | Lưu lịch sử giao dịch, hỗ trợ tra cứu, thống kê và lưu các lần chốt ngày. |
+| Node-RED | Kết nối dữ liệu với ESP32, xử lý lệnh điều khiển và trạng thái qua mạng nội bộ; nhận dữ liệu cảm biến qua MQTT. |
+| Dashboard Node-RED | Sử dụng `node-red-dashboard 3.6.6` kết hợp giao diện tùy chỉnh; hiển thị doanh thu hôm nay, lịch sử, thống kê, biểu đồ độ rọi và trạng thái thiết bị. Hỗ trợ tìm kiếm, lọc dữ liệu, xuất Excel và điều khiển loa. |
+| MQTT Broker online | Mosquitto qua MQTT/TLS (cổng 8886); trung chuyển bản tin độ rọi từ ESP32 đến Node-RED. |
+| Piper TTS | Tổng hợp tiếng Việt trên laptop (mô hình `vi_VN-vais1000-medium`); dịch vụ giọng nói truyền dữ liệu PCM đến ESP32 qua TCP nội bộ. |
+
+Dashboard trên laptop được mở qua trình duyệt; điện thoại truy cập sau khi ghép nối trong cùng mạng Wi-Fi. Mô hình hiện không sử dụng tính năng truy cập từ Internet bên ngoài mạng nội bộ.
+
+### 3. Nguyên lý hoạt động 
+
+#### Thanh toán và thông báo giao dịch
+
+1. Khách hàng quét mã QR trên màn hình TFT và thực hiện chuyển khoản vào tài khoản ngân hàng.
+2. SePay ghi nhận thông tin giao dịch. Chương trình Python trên laptop định kỳ truy vấn API qua HTTPS, xử lý giao dịch tiền vào và kiểm tra mã giao dịch để hạn chế trùng lặp.
+3. Giao dịch được lưu vào SQLite. Node-RED lấy dữ liệu và gửi thông tin đến ESP32 qua UDP trong mạng Wi-Fi nội bộ.
+4. ESP32 cập nhật giao dịch gần nhất trên TFT và yêu cầu dịch vụ giọng đọc trên laptop tổng hợp thông báo tiếng Việt bằng Piper.
+5. Dữ liệu âm thanh được chuyển về ESP32, đi qua giao tiếp I²S đến MAX98357A rồi phát qua loa.
+6. Dashboard cập nhật lịch sử, doanh thu trong ngày và trạng thái của thiết bị.
+
+Quét QR không tự kích hoạt thông báo nhận tiền. Thiết bị phát thông báo dựa trên dữ liệu giao dịch hệ thống nhận được từ SePay.
+
+#### Đo độ rọi và điều chỉnh độ sáng
+
+BH1750 đo độ rọi môi trường và gửi số đo cho ESP32 qua I²C. ESP32 sử dụng giá trị này để chọn mức sáng thích hợp trong chế độ tự động, đồng thời gửi dữ liệu lên MQTT Broker online để Node-RED hiển thị đồng hồ và biểu đồ ánh sáng. Người sử dụng có thể đổi mức sáng thủ công bằng nút nhấn hoặc Dashboard.
+
+#### Điều khiển và thống kê trên Dashboard
+
+- Theo dõi doanh thu hôm nay và số giao dịch, xem lịch sử theo khoảng thời gian.
+- Tìm kiếm theo mã giao dịch hoặc số tiền; thống kê tổng, số giao dịch, giao dịch lớn nhất/nhỏ nhất và khung giờ nhiều giao dịch.
+- Chốt ngày, lưu kết quả đối chiếu doanh thu và xuất Excel.
+- Theo dõi âm lượng, độ sáng, độ rọi thực tế, ba trạng thái kết nối chính (Loa, MQTT và SePay) và tối đa bảy hoạt động gần đây.
+- Điều khiển âm lượng, độ sáng, nghe lại và đọc tổng; trạng thái từ ESP32 được phản hồi về Dashboard.
+- Hỗ trợ giao diện sáng/tối và ghép điện thoại cùng Wi-Fi.
+
+## Sơ đồ khối
+
+<img width="700" height="450" alt="SoDoKhoi" src="https://github.com/user-attachments/assets/2b20461f-f076-44ef-8a02-8cdf1a1f11fb" />
+
+
 
 ## Tài liệu tham khảo
 
