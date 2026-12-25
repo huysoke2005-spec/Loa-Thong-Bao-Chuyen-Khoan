@@ -169,12 +169,6 @@ flowchart TD
 | **Nút 5 – Đọc tổng ngày** | Chân trên | D15 |
 | | Chân đối bên dưới | GND |
 
-**Lưu ý:**
-- ESP32 được cấp nguồn 5 V qua cổng USB từ laptop.
-- Tất cả các module sử dụng GND chung.
-- Các chân cảm ứng của TFT và chân SD, GAIN của MAX98357A không sử dụng.
-- Hai cực loa nối trực tiếp vào SPK+ và SPK- của MAX98357A, không nối về GND.
-
 ## Hướng dẫn vận hành mô hình
 
 **Yêu cầu:** laptop Windows đã thiết lập dự án V14 Live, Node-RED, Python, Piper và cấu hình SePay riêng; ESP32 đã nạp firmware V14.7 theo sơ đồ chân trên. Laptop và loa cần cùng mạng Wi-Fi có Internet. Đây là hướng dẫn sử dụng bản chạy đã cấu hình, không phải quy trình cài đặt mới chỉ từ tài liệu README.
