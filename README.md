@@ -30,11 +30,11 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 
 | Linh kiện | Số lượng | Chức năng |
 | :--- | :---: | :--- |
-| ESP32 DevKit V1 (ESP32-WROOM-32, 30 chân) | 1 | Xử lý trung tâm, kết nối Wi-Fi và điều khiển ngoại vi. |
-| TFT ILI9341 2.4 inch (240 × 320) | 1 | Hiển thị mã QR, thông tin ngân hàng, các giao dịch gần nhất, ngày giờ, âm lượng và độ sáng. |
+| ESP32 DevKit V1 | 1 | Xử lý trung tâm, kết nối Wi-Fi và điều khiển ngoại vi. |
+| TFT ILI9341 2.4 inch | 1 | Hiển thị mã QR, thông tin ngân hàng, các giao dịch gần nhất, ngày giờ, âm lượng và độ sáng. |
 | MAX98357A | 1 | Nhận tín hiệu âm thanh số I²S và khuếch đại để phát qua loa. |
 | Loa 4 Ω – 3 W | 1 | Phát thông báo chuyển khoản và các lời đọc bằng tiếng Việt. |
-| BH1750 (module GY-302) | 1 | Đo độ rọi môi trường, hỗ trợ điều chỉnh đèn nền tự động. |
+| BH1750 | 1 | Đo độ rọi môi trường, hỗ trợ điều chỉnh đèn nền tự động. |
 | Nút nhấn 4 chân | 5 | Điều khiển trực tiếp các chức năng của thiết bị. |
 | Điện trở 1 kΩ | 1 | Mắc nối tiếp giữa GPIO5 và chân LED của module TFT trong mô hình. |
 | Breadboard ZY-40, dây Dupont | 1 bộ | Kết nối linh kiện, thuận tiện tháo lắp và kiểm tra. |
