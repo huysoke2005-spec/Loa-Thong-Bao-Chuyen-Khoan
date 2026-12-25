@@ -49,13 +49,13 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 
 #### Chức năng các nút nhấn
 
-| Nút | GPIO | Thao tác | Chức năng |
+| Nút | Chân ESP32 kết nối | Thao tác | Chức năng |
 | :---: | :---: | :---: | :--- |
-| 1 | 13 | Nhấn 1 lần | Nghe lại giao dịch gần nhất. |
-| 2 | 16 | Nhấn 1 lần | Tăng âm lượng. |
-| 3 | 17 | Nhấn 1 lần | Giảm âm lượng. |
-| 4 | 4 | Nhấn 1 lần | Đổi độ sáng: Tự động → Thấp → Vừa → Cao. |
-| 5 | 15 | Nhấn 1 lần | Đọc tổng số tiền nhận được trong ngày. |
+| 1 | D13 | Nhấn 1 lần | Nghe lại giao dịch gần nhất. |
+| 2 | RX2 | Nhấn 1 lần | Tăng âm lượng. |
+| 3 | TX2 | Nhấn 1 lần | Giảm âm lượng. |
+| 4 | D4 | Nhấn 1 lần | Đổi độ sáng: Tự động → Thấp → Vừa → Cao. |
+| 5 | D15 | Nhấn 1 lần | Đọc tổng số tiền nhận được trong ngày. |
 
 
 ### 2. Phần mềm
