@@ -133,7 +133,6 @@ flowchart TD
 
 <img src="https://github.com/user-attachments/assets/89ba8858-3f16-4917-bc6c-4d3e3d033d0d" alt="SoDo"  width="100%">
 
-
 ### Bảng kết nối các linh kiện
 
 | Thiết bị | Chân linh kiện | Chân kết nối |
@@ -175,32 +174,6 @@ flowchart TD
 - Tất cả các module sử dụng GND chung.
 - Các chân cảm ứng của TFT và chân SD, GAIN của MAX98357A không sử dụng.
 - Hai cực loa nối trực tiếp vào SPK+ và SPK- của MAX98357A, không nối về GND.
-## Cấu trúc repository
-
-```text
-.
-├── README.md
-├── images/
-│   ├── so-do-khoi.png
-│   ├── so-do-chan.png
-│   ├── mo-hinh-r1.1.png
-│   └── lap-tft-thuc-te.webp
-├── SourceCode/
-│   ├── Mau-ESP32/       # Firmware PlatformIO V14.7
-│   ├── Node-RED/        # Flow, giao diện, phụ thuộc Dashboard
-│   ├── giong/           # Dịch vụ tổng hợp và truyền giọng đọc
-│   ├── sepay_live.py    # Truy vấn, xử lý giao dịch và SQLite
-│   ├── BAT-DAU.txt      # Hướng dẫn cài đặt bản tham khảo
-│   └── 2-Khoi-dong.cmd  # Launcher Windows
-└── Model3D/             # STL và phiếu in vỏ R1.1
-```
-
-Mã nguồn trong `SourceCode` là bản tham khảo V14.8.2 được tách từ bộ tài liệu dự án, không phải bản sao thư mục đang hoạt động trên laptop. Các tệp tạo riêng khi cấu hình (Wi-Fi, broker, QR, khóa ký/ghép điện thoại, cơ sở dữ liệu) không có trong repository. Tham khảo [hướng dẫn gốc](SourceCode/BAT-DAU.txt) trước khi cài; bản tham khảo sử dụng cấu hình và bộ Piper của V13 đã có trên máy. Không nạp trực tiếp thư mục `Mau-ESP32` khi chưa tạo các header cấu hình riêng. Không mở cổng Node-RED hoặc các dịch vụ loa ra Internet.
-
-- PlatformIO: board `esp32doit-devkit-v1`, platform `espressif32 @ 6.12.0`, Arduino framework.
-- Node-RED Dashboard: `node-red-dashboard 3.6.6` theo manifest, giữ đúng phụ thuộc đã chọn.
-- Giọng Piper: `vi_VN-vais1000-medium`; engine và model không nằm trong repository. Xem [ghi công và thông tin giấy phép](SourceCode/Ghi-cong.txt).
-- Các giấy phép Inter, ExcelJS, QR Code Generator được giữ nguyên trong thư mục `SourceCode/Node-RED`.
 
 ## Hướng dẫn vận hành mô hình
 
