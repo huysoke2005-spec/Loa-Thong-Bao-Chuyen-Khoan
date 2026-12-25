@@ -71,8 +71,6 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | MQTT Broker online | Mosquitto qua MQTT/TLS (cổng 8886); trung chuyển dữ liệu độ rọi từ ESP32 đến Node-RED. |
 | Piper TTS | Tổng hợp tiếng Việt trên laptop, dịch vụ giọng nói truyền dữ liệu PCM đến ESP32 qua TCP nội bộ. |
 
-Dashboard trên laptop được mở qua trình duyệt; điện thoại truy cập sau khi ghép nối trong cùng mạng Wi-Fi. Mô hình hiện không sử dụng tính năng truy cập từ Internet bên ngoài mạng nội bộ.
-
 ### 3. Nguyên lý hoạt động 
 
 #### Thanh toán và thông báo giao dịch
