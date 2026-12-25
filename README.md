@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/dbe16dab-8527-4e29-94b1-7d96546d14bf
+
 # LOA THÔNG BÁO CHUYỂN KHOẢN SỬ DỤNG ESP32
 
 > **Đề tài cuối kỳ môn học:** Phát triển ứng dụng IoT  
@@ -261,11 +265,11 @@ Mô hình đã kết hợp ESP32, cảm biến ánh sáng, màn hình, loa và c
 
 ### 1. Demo chuyển khoản và các nút nhấn trên thiết bị
 
-
+https://github.com/user-attachments/assets/82d9baf3-1a65-456d-bdf9-fd0db5a1d18a
 
 ### 2. Demo giám sát và điều khiển qua Node-RED Dashboard
 
-
+https://github.com/user-attachments/assets/893a843a-9130-434e-b2f4-04a064eceb32
 
 ### 3. Demo kết nối và điều khiển qua điện thoại
 
