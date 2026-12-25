@@ -38,8 +38,8 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | Nút nhấn 4 chân | 5 | Điều khiển trực tiếp các chức năng của thiết bị. |
 | Điện trở 1 kΩ | 1 | Mắc nối tiếp giữa GPIO5 và chân LED của module TFT trong mô hình. |
 | Breadboard và dây Dupont | 1 bộ | Kết nối linh kiện, thuận tiện tháo lắp và kiểm tra. |
-| Nguồn DC 5 V qua USB | 1 | Cấp điện cho ESP32 từ laptop. |
-| Vỏ in 3D R1.1 | 1 bộ | Cố định linh kiện, màn hình và loa; mặt sau để hở phục vụ trình diễn, quan sát dây nối. |
+| Nguồn DC 5V qua USB | 1 | Cấp điện cho ESP32 từ laptop. |
+| Vỏ in 3D | 1 bộ | Cố định linh kiện, màn hình và loa. |
 
 #### Hình ảnh linh kiện chính
 
