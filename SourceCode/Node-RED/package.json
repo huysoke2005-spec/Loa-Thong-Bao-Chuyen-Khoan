@@ -1,0 +1,9 @@
+{
+  "name": "loa-mb-v14-live",
+  "version": "14.0.0",
+  "description": "Loa MB V14 · Node-RED, SePay Live, ESP32 và BH1750",
+  "private": true,
+  "dependencies": {
+    "node-red-dashboard": "3.6.6"
+  }
+}

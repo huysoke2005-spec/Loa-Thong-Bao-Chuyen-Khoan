@@ -1,0 +1,9 @@
+﻿V14 kế thừa phần cứng, giao diện, hiển thị và xử lý âm thanh của dự án Loa MB.
+Mô hình Piper vi_VN-vais1000-medium dùng VAIS 1000 Vietnamese Speech Synthesis Corpus (CC BY 4.0).
+https://huggingface.co/rhasspy/piper-voices/blob/main/vi/vi_VN/vais1000/medium/MODEL_CARD
+https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus
+https://creativecommons.org/licenses/by/4.0/
+
+Chương trình tổng hợp câu mới, đổi tần số lấy mẫu và điều chỉnh biên độ trên laptop.
+Piper và tệp mô hình không kèm trong gói. Phông Inter, ExcelJS và QR Code Generator có
+giấy phép trong thư mục Node-RED. Node-RED Dashboard được cài theo tệp khóa phiên bản.

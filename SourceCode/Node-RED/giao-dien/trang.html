@@ -1,0 +1,219 @@
+
+<header><div class="wrap">
+ <div class="brand"><span class="logo" data-icon="wave"></span>Loa Chuyển Khoản</div>
+ <nav aria-label="Đi tới"><button data-go="overview">Tổng quan</button><button data-go="sensor">Ánh sáng</button><button data-go="stats">Thống kê</button><button data-go="history">Giao dịch</button></nav>
+ <div class="row">
+  <span class="pill off" id="connection"><i class="dot"></i><span id="status">Đang kết nối</span></span>
+  <button class="btn" id="theme" aria-label="Bật giao diện tối" title="Bật giao diện tối" aria-pressed="false" data-icon="moon"></button>
+  <button class="btn" id="phone" hidden title="Kết nối điện thoại" aria-label="Kết nối điện thoại" data-icon="phone"><span>Kết nối điện thoại</span></button>
+  <button class="btn" id="leave" hidden aria-label="Đăng xuất" data-icon="exit"><span>Đăng xuất</span></button>
+ </div>
+</div></header>
+<section class="login" id="login" hidden>
+ <div class="logo" data-icon="phone"></div><h1>Kết nối với loa</h1>
+ <p>Trên laptop, mở Dashboard bằng địa chỉ 127.0.0.1 và chọn <b>Kết nối điện thoại</b>. Nhập 6 chữ số hiện trên màn hình.</p>
+ <form id="pairForm"><input inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required id="code" aria-label="Mã ghép 6 chữ số" autocomplete="one-time-code" placeholder="000000">
+ <button class="btn primary" id="pairBtn">Kết nối</button></form>
+ <p id="loginError" class="warn" role="alert"></p>
+</section>
+<main class="wrap" id="app" hidden>
+ <div class="split heading"><h1>Tổng quan</h1>
+    <div class="row headEnd"><div class="row date" data-icon="clock"><time id="nowVN"></time><span class="dateGroup" data-icon="calendar"><span id="date"></span></span></div>
+</div>
+ </div>
+ <div id="notice" role="status" hidden></div>
+ <div class="warn" id="issues" role="alert" hidden></div>
+ <div id="layout">
+  <div id="overview"><section class="hero" id="hero">
+   <svg id="wave" viewBox="0 0 380 250" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+     <linearGradient id="emerald" x1="0" y1=".5" x2="1" y2=".5"><stop offset="0" stop-color="#13cdca" stop-opacity="0"/><stop offset=".38" stop-color="#3be2ca" stop-opacity=".84"/><stop offset=".64" stop-color="#7bffce"/><stop offset=".91" stop-color="#41d7cb" stop-opacity=".7"/><stop offset="1" stop-color="#0aa5a0" stop-opacity=".15"/></linearGradient>
+     <radialGradient id="bloom"><stop stop-color="#4cfcd2" stop-opacity=".25"/><stop offset="1" stop-color="#37cccd" stop-opacity="0"/></radialGradient>
+     <mask id="stripes"><g id="bars" fill="white"></g></mask>
+    </defs>
+    <ellipse fill="url(#bloom)" rx="169" ry="93" cx="219" cy="128"/>
+    <g id="lines" fill="none" stroke="url(#emerald)"></g>
+    <rect width="380" height="250" mask="url(#stripes)" fill="url(#emerald)"/>
+   </svg>
+   <h2 class="row sub" data-icon="incoming">Giao dịch gần nhất</h2>
+   <div class="money empty" id="money" aria-live="polite">Chưa có giao dịch</div>
+   <div class="meta row" data-icon="clock"><span id="when"></span><span id="age"></span></div>
+   <button id="replay" class="btn" disabled data-icon="replay"><span id="playLabel">Nghe lại</span></button>
+   <span id="live" hidden></span>
+  </section>
+  <section class="panel" id="dailyCard" aria-labelledby="dailyTitle">
+    <div class="dayStats">
+      <div class="dayFigures">
+        <h2 id="dailyTitle" data-icon="wallet">Doanh thu hôm nay</h2>
+        <strong id="dailyCash" aria-live="polite">—</strong>
+        <div id="comparison"><span>Hôm qua <span id="prevCash">—</span></span><b id="dayChange" hidden></b></div>
+      </div>
+      <button type="button" id="dayReceipts" aria-controls="receiptDetails" aria-haspopup="dialog" title="Xem các giao dịch hôm nay">
+        <svg class="receiptArt" aria-hidden="true" viewBox="0 0 56 48" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M20 6h21a3 3 0 0 1 3 3v28l-4-3-4 3-4-3-4 3-4-3-4 3V6Z" transform="rotate(10 32 22)" fill="var(--green)" opacity=".2"/>
+          <path d="M13 39V9a4 4 0 0 1 4-4h18a4 4 0 0 1 4 4v30l-4.3-3.2-4.4 3.2-4.3-3.2-4.3 3.2-4.4-3.2L13 39Z" fill="var(--paper)" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M19 13h14M19 19h14M19 25h7" stroke="var(--green)" stroke-width="2.3"/>
+          <circle cx="39" cy="33" r="10" fill="var(--cta)" stroke="var(--subdued)" stroke-width="2"/>
+          <path d="m35 33 2.7 2.7 5-5.4" stroke="var(--ctaText)" stroke-width="2.1"/>
+        </svg>
+        <span class="receiptLink"><span id="dailyN"><span id="dailyNumber">—</span> <span>giao dịch</span></span><span data-icon="right"></span></span>
+      </button>
+    </div>
+    <div class="dayActions">
+      <div class="row">
+        <button id="speakDaily" class="btn" data-icon="sound" disabled title="Đọc tổng ngày hiện tại trên loa">Đọc tổng</button>
+        <button id="openSeal" class="btn primary" data-icon="seal" disabled>Chốt ngày</button>
+      </div>
+      <div id="lastSeal" role="status"></div>
+    </div>
+  </section></div>
+  <section id="tools"  class="panel">
+   <div class="split"><h2><span data-icon="speaker"></span>Loa</h2><span id="operating" role="status"></span></div>
+   <div>
+    <div class="split"><label class="label" for="vol" data-icon="sound">Âm lượng</label><output id="volVal" for="vol">—</output></div>
+    <div class="row slide">
+     <button class="round" disabled id="minus" aria-label="Giảm 10 phần trăm" data-icon="minus"></button>
+     <input type="range" disabled min="0" max="100" step="1" value="0" id="vol">
+     <button class="round" disabled id="plus" aria-label="Tăng 10 phần trăm" data-icon="plus"></button>
+    </div>
+   </div>
+   <div>
+    <div class="split"><div class="label" data-icon="sun">Độ sáng màn hình</div><span id="controlLux" title="Độ rọi môi trường từ BH1750">— lx</span></div>
+    <div class="modes" id="modes" role="group" aria-label="Độ sáng"><button disabled>Tự động</button><button disabled>Thấp</button><button disabled>Vừa</button><button disabled>Cao</button></div>
+   </div>
+  </section>
+  <section id="sensor" class="panel waiting">
+    <div class="split sensorHead">
+      <h2><span data-icon="sun"></span>Ánh sáng <small>BH1750</small></h2>
+      <div class="row sensorActions"><button id="luxBadge" type="button" disabled><i></i><span id="luxSource"></span></button>
+        <div id="dur" class="modes" role="group" aria-label="Khoảng thời gian đo sáng">
+        <button data-min="1" class="on" aria-pressed="true">1 phút</button><button data-min="5" aria-pressed="false">5 phút</button><button data-min="15" aria-pressed="false">15 phút</button><button data-min="30" aria-pressed="false">30 phút</button><button data-min="60" aria-pressed="false">1 giờ</button>
+        </div></div>
+    </div>
+    <div class="luxGrid">
+      <div class="luxHalf">
+        <div class="luxCaption">Độ rọi môi trường</div>
+        <div class="dial">
+          <svg id="meterLux" viewBox="0 0 420 240" role="img" aria-label="Chờ dữ liệu BH1750">
+            <g fill="none" stroke-width="69" stroke-linecap="butt">
+              <path class="gaugeTrack" d="M58.5 201 A151.5 151.5 0 0 1 361.5 201"/>
+              <path id="arc" d="M58.5 201 A151.5 151.5 0 0 1 361.5 201" pathLength="100" stroke-dasharray="0 100"/>
+            </g>
+            <path id="pinLux" d="M6 201 L125 196.5 L125 205.5 Z" fill="currentColor" opacity="0"/>
+            <g text-anchor="middle" fill="currentColor" font-size="16">
+              <text x="210" y="197" font-size="36" font-weight="700" id="lux">—</text>
+              <text x="210" y="230">lx</text>
+              <text x="58.5" y="225">0</text>
+              <text x="361.5" y="225" id="topLux" font-size="18">500</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="luxHalf">
+        <div class="luxCaption split"><span id="chartTitle">Độ rọi theo thời gian (lx)</span><span id="readAt"></span></div>
+        <div id="chart" tabindex="0" role="slider" aria-label="Xem độ rọi theo thời gian bằng các phím mũi tên" aria-valuemin="0"><svg id="trendLux" aria-hidden="true"></svg><span id="probe" hidden></span><span id="tipLux" hidden></span><div class="emptyLux" id="emptyLux" hidden>Đang chờ dữ liệu BH1750.</div></div>
+      </div>
+    </div>
+  </section>
+  <section id="stats" class="panel">
+    <div class="split tabhead"><h2><span data-icon="chartBars"></span>Thống kê</h2>
+      <div id="period" class="modes" role="group" aria-label="Khoảng thời gian"><button>Ngày</button><button>Tuần</button><button>Tháng</button><button>Tất cả</button></div>
+    </div>
+    <div class="split range">
+      <div class="statTotals">
+        <div><span>Tổng số tiền:</span> <strong id="sumCash">0 đ</strong></div>
+        <div><span>Số giao dịch:</span> <strong id="countCash"></strong></div>
+      </div>
+      <div id="calendar" class="row">
+        <button id="prev" aria-label="Kỳ trước" data-icon="left"></button>
+        <label id="picker"><span id="periodLabel"></span><span data-icon="calendar"></span><input id="day" aria-label="Chọn ngày" type="date" min="2025-01-01"></label>
+        <button id="later" aria-label="Kỳ sau" data-icon="right"></button>
+      </div>
+    </div>
+    <div id="highlights">
+      <div><span data-icon="up">Giao dịch lớn nhất</span><strong id="highest"></strong></div>
+      <div><span data-icon="down">Giao dịch nhỏ nhất</span><strong id="lowest"></strong></div>
+      <div><span data-icon="clock">Khung giờ nhiều giao dịch nhất</span><button id="peakTime" title="Xem số giao dịch theo giờ"></button><small id="peakCount"></small></div>
+    </div>
+    <div id="plot" role="group" aria-label="Biểu đồ số tiền theo thời gian"></div>
+    <div class="split trend"><span id="barInfo" aria-live="polite"></span><button id="today">Hôm nay</button></div>
+  </section>
+  <section id="history" class="panel">
+   <div class="split listHead"><div class="historyTitle">
+     <h2><span data-icon="history"></span>Lịch sử giao dịch</h2>
+     <span id="summary" aria-live="polite"></span>
+     <button type="button" id="showAll" aria-controls="stats filters rows">Xem tất cả</button>
+    </div>
+    <div class="row exports">
+      <button class="btn primary" disabled id="excel" data-icon="download">Xuất Excel</button>
+    </div>
+   </div>
+   <div id="filters" role="search" aria-label="Lọc lịch sử">
+    <label class="find" data-icon="search">Tìm giao dịch<input type="search" id="query" maxlength="60" placeholder="Mã giao dịch hoặc số tiền"></label>
+    <label>Từ (đ)<input id="low" placeholder="0" inputmode="numeric" maxlength="14"></label>
+    <label>Đến (đ)<input id="high" inputmode="numeric" placeholder="Tối đa" maxlength="14"></label>
+    <label>Nguồn<select id="source"><option value="">Tất cả</option><option value="sepay">SePay Live</option></select></label>
+    <button id="reset" class="btn">Xóa lọc</button>
+   </div><div id="filterHint" role="status" hidden></div>
+   <div id="rows"></div>
+   <div class="split more" id="pages" hidden><button id="back">← Trước</button><span id="page"></span><button id="next">Tiếp →</button></div>
+  </section>
+  <section id="conn" class="panel">
+   <h2 id="connHeading"><span data-icon="monitorPulse"></span>Trạng thái thiết bị</h2>
+   <div id="connectivity" role="group" aria-labelledby="connHeading">
+    <div class="link" data-icon="speaker">Loa<b id="speakerState">Đang chờ</b></div>
+    <div class="link" data-icon="mqtt">MQTT<b id="mqttState">Đang chờ</b></div>
+    <div class="link" data-icon="incoming">SePay<b id="sepayState">Đang chờ</b></div>
+   </div>
+   <div class="recent">
+    <h3 id="activityHeading">Hoạt động gần đây</h3>
+    <ul id="recent" aria-labelledby="activityHeading"></ul>
+   </div>
+  </section>
+ </div>
+ <footer class="row" data-icon="info" id="foot"><span>Chỉ nhận tiền vào qua SePay Live kể từ khi kích hoạt. Lịch sử và bản chốt lưu trên laptop. Thống kê, lịch sử và tệp xuất dùng chung bộ lọc theo giờ Việt Nam (UTC+7).</span></footer>
+</main>
+<dialog id="closeSheet" aria-labelledby="sealTitle">
+ <div class="split"><h2 id="sealTitle">Chốt ngày</h2><button class="round" id="exitSeal" aria-label="Đóng" data-icon="x"></button></div>
+ <label class="field">Ngày giao dịch (UTC+7)<input id="sealDay" type="date" min="2025-01-01"></label>
+ <div id="sealBody" hidden>
+   <dl id="sealMetrics">
+     <div class="sheetCash"><dt>Tổng số tiền</dt><dd id="sealSum"></dd></div>
+     <div class="metric"><dt>Số giao dịch</dt><dd id="sealCount"></dd></div>
+     <div class="metric"><dt>Giao dịch lớn nhất</dt><dd id="sealPeak"></dd></div>
+     <div class="metric"><dt>Giao dịch nhỏ nhất</dt><dd id="sealMin"></dd></div>
+   </dl>
+   <details id="snapshots"><summary>Các lần chốt gần nhất</summary><section id="sealHistory"></section></details>
+   <p id="sealNote">Chỉ tính các khoản đã ghi từ khi kích hoạt trong ngày đã chọn. Bộ lọc lịch sử không ảnh hưởng đến bản chốt.</p>
+ </div>
+ <div id="sealInfo" role="status"></div>
+ <button id="saveSeal" disabled class="btn primary">Lưu bản chốt</button>
+</dialog>
+<dialog id="phonePopup"  aria-labelledby="pairTitle">
+ <div class="split"><h2 id="pairTitle">Kết nối điện thoại</h2><button class="round" id="closePhone" aria-label="Đóng" data-icon="x"></button></div>
+ <div id="help"><p>Dùng cùng Wi-Fi riêng với laptop. Quét mã QR này trên điện thoại rồi nhập 6 chữ số bên dưới.</p>
+ <div id="qr"></div><select id="addresses" aria-label="Địa chỉ laptop"></select>
+ <div class="box"><div class="muted">Mã ghép dùng một lần</div><div class="pin" id="pin"></div><div class="helper" id="timer"></div><button id="renew" hidden>Lấy mã mới</button></div>
+ <p class="helper">Điện thoại đã ghép có thể xem giao dịch và điều khiển loa. HTTP nội bộ không mã hóa. Phiên hết hạn sau 8 giờ hoặc khi dừng chương trình.</p>
+ <button id="unlink">Ngắt mọi điện thoại</button></div>
+ <p id="pairStatus" role="status" hidden></p>
+</dialog>
+<dialog id="nativeLux" aria-labelledby="nativeLabel">
+ <div class="split"><h2 id="nativeLabel">BH1750 · Node-RED</h2><button type="button" data-icon="x" class="round" data-dismiss aria-label="Đóng"></button></div>
+ <p id="nativeInfo"></p>
+ <div class="rawWidgets"><slot name="gauge"></slot><slot name="chart"></slot></div>
+</dialog>
+<dialog id="hourReport" aria-labelledby="hourTitle">
+  <div class="split"><h2 id="hourTitle">Giao dịch theo giờ</h2><button class="round" data-dismiss aria-label="Đóng" data-icon="x"></button></div>
+  <p id="hourScope"></p>
+  <div id="hoursDetail"></div>
+  <p>Các giao dịch được nhóm theo giờ Việt Nam trong kỳ đã chọn. Mỗi khung giờ tính từ phút 00 đến hết phút 59.</p>
+</dialog>
+<dialog id="receiptDetails" aria-labelledby="receiptsTitle">
+  <div class="split"><h2 id="receiptsTitle">Giao dịch hôm nay</h2><button type="button" class="round" data-dismiss aria-label="Đóng" data-icon="x"></button></div>
+  <div id="receiptScope" data-icon="calendar"><span id="receiptDate"></span><span aria-hidden="true">·</span><span id="receiptCount"></span></div>
+  <div id="receiptTotal" class="split"><span>Tổng tiền vào</span><strong id="receiptCash"></strong></div>
+  <ul id="receiptList" aria-label="Giao dịch từ mới đến cũ"></ul>
+  <p id="receiptEmpty" hidden>Hôm nay chưa có giao dịch.</p>
+</dialog>
+<div id="toast" hidden role="status"></div>

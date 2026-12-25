@@ -1,0 +1,150 @@
+LOA MB   |   DASHBOARD V14.8.2   •   ESP32 V14.7   •   TFT V14.6
+
+Bản mã nguồn tham khảo chưa có cấu hình riêng. Nếu khôi phục ZIP RIENG,
+xem HUONG-DAN.txt đi kèm và dùng dự án đã có Rieng. Giữ nguyên ESP32.
+
+Huy dùng lại laptop đã chạy V13, ESP32 và 5 nút cũ. Giữ nguyên dây.
+Chỉ cần nạp firmware V14 một lần cho bộ cấu hình mới. Mỗi lần dùng loa,
+laptop vẫn phải mở chương trình, kết nối Internet và ở cùng Wi-Fi riêng với loa.
+
+Đây là bản chạy thử với nguồn dữ liệu thật. Cần kiểm tra lại trên ESP32
+và đối chiếu với ứng dụng MB của Huy.
+Loa hỗ trợ thông báo. Khi cần xác nhận thanh toán, hãy xem giao dịch ghi có
+trong ứng dụng MB. Trạng thái SẴN SÀNG trong CMD cho biết loa đã kết nối.
+
+01    CHUẨN BỊ TRƯỚC KHI NHẬP TOKEN
+
+• Giữ bản sao lưu riêng tư của V13 và dự án ESP32 cũ. Đóng V13 bằng Ctrl+C.
+  Đóng tab Dashboard cũ và cửa sổ chạy SePay Test. Không cần xóa lịch sử.
+• Giải nén toàn bộ gói vào thư mục mới, đường dẫn ngắn, không dấu, ngoài
+  V13 và ngoài thư mục đang đồng bộ lên đám mây. Không chạy trong tệp ZIP.
+• Chạy 0-Kiem-tra.cmd. Lệnh dùng dữ liệu giả trong bộ nhớ, không gọi SePay
+  hoặc phát giao dịch lên loa. Đợi dòng ĐẠT KIỂM TRA NGOẠI TUYẾN.
+• Nếu thiếu phần mềm, dùng đúng Node.js có node:sqlite (ưu tiên bản 24),
+  Node-RED, Python, bộ giọng Piper và PlatformIO đã dùng với V13.
+
+02    LIÊN KẾT TÀI KHOẢN MB CHÍNH
+
+1. Tự mở https://my.sepay.vn và tắt Test mode. Vào Ngân hàng, kiểm tra
+   MB cá nhân của Huy. Nếu tài khoản đã liên kết qua API và đang hoạt động,
+   dùng lại liên kết đó. Không sử dụng số MB mẫu hoặc số VA làm tài khoản chính.
+2. Nếu chưa kết nối, chọn Ngân hàng → Kết nối thêm → MB → Cá nhân.
+   Chọn tài khoản đã có. Đọc điều kiện, phạm vi dữ liệu và chi phí nếu có
+   trước khi đồng ý. Chỉ xác nhận OTP đúng yêu cầu đang thực hiện trên
+   giao diện liên kết chính thức. Chương trình loa không yêu cầu OTP,
+   mã PIN, mật khẩu ngân hàng hoặc quyền điều khiển máy từ xa.
+3. Trong môi trường thật, vào Cấu hình Công ty → API Access → + Thêm API.
+   Đặt tên “Loa MB V14”, trạng thái Hoạt động. Dùng API Token ở đây.
+   Khóa Test, khóa webhook và mật khẩu MB không dùng được.
+   SePay cho biết token có toàn quyền API. Giữ kín như mật khẩu.
+   Không gửi cho người khác, không chụp màn hình có khóa, không quay lúc cài.
+   Nếu lộ, thu hồi ngay tại API Access rồi tạo token khác.
+
+03    TẠO BẢN NẠP RIÊNG VÀ KIỂM TRA QR
+
+1. Chạy 1-Chuan-bi.cmd. Nhấn Enter nếu đúng hai đường dẫn gợi ý.
+   Nếu khác, dán đường dẫn thật. Hai thư mục Huy từng dùng là
+
+   %USERPROFILE%\Downloads\Loa-MB-V13\Loa-MB-V13
+   %USERPROFILE%\Downloads\Dashboard-Loa-MB\rieng\ESP32
+
+   Chọn thư mục đã giải nén, có lịch sử V13 hoặc platformio.ini tương ứng.
+   V14 chỉ lấy thư viện Dashboard và hai tệp cấu hình Wi-Fi, máy chủ MQTT
+   từ bản cũ. Nếu thiếu thư viện, npm có thể cần tải phụ thuộc.
+2. Dán API Token vào ô che ký tự của V14. Nhập số tài khoản MB chính
+   trên laptop để đối chiếu, kể cả số 0 đầu. Không nhập số thẻ.
+   Nếu không muốn lưu token, nhấn Enter ở câu hỏi lưu. Lần mở sau nhập lại.
+   Chỉ chọn Y trên Windows cá nhân để lưu bằng DPAPI cho tài khoản đang dùng.
+   Dọn khay nhớ tạm và lịch sử sao chép sau khi dán.
+3. Đợi kiểm tra SePay rồi tạo thư mục Rieng. Nếu tìm thấy PlatformIO,
+   chương trình tự Build. Nếu không, trong VS Code dùng PlatformIO để Build.
+   Đóng Serial Monitor. Mở đúng thư mục mới Loa-MB-V14-Live\Rieng\ESP32
+   bằng File → Open Folder. Cắm ESP32 bằng cáp USB dữ liệu. Nhấn Upload
+   và đợi SUCCESS. Không chọn Erase Flash hoặc mở Mau-ESP32 để nạp.
+4. Khi TFT đã hiện mã QR, quét thử mã trên màn hình bằng ứng dụng
+   ngân hàng để xem trước. Phải khớp MB, toàn bộ số tài khoản và tên
+   người nhận. Dừng ở màn hình kiểm tra, chưa xác nhận chuyển.
+   Nếu QR sai, không dùng mã đó. Dừng V14 và kiểm tra lại tài khoản,
+   thư mục đã nạp hoặc dùng QR chính thức trong ứng dụng MB.
+
+04    KHỞI ĐỘNG VÀ THỬ LOA
+
+• Chạy 2-Khoi-dong.cmd và giữ cửa sổ này mở. Nếu cần, nhập lại API Token.
+  Dashboard trên laptop dùng http://127.0.0.1:1890/ui/
+  Đợi CMD báo SẴN SÀNG. Xem trạng thái kết nối ở CMD và Dashboard.
+• Để thử giọng khi chưa có khoản mới, nhấn Đọc tổng trên Dashboard
+  hoặc nhấn nút 5 một lần. Nếu ngày đó chưa có khoản nào
+  trong V14, loa sẽ nói “Hôm nay chưa có giao dịch.” Không cần chuyển tiền.
+• Khi có một khoản thật chuyển từ tài khoản khác VÀO số MB đã kết nối,
+  đối chiếu trong ứng dụng MB, mục Giao dịch của SePay Live, Dashboard và TFT.
+  V14.6 giữ khung QR 125 × 125 pixel và ba vạch chia cột thẳng hàng.
+  Dưới QR, LA QUOC HUY cùng màu xanh ngọc với số tiền mới nhất.
+  MB BANK giữ màu xanh dương. Dòng nào chưa có giao dịch sẽ để trống.
+  Đây là chữ cố định. Kiểm tra người nhận khi quét QR.
+  Cột GIAO DỊCH GẦN NHẤT hiển thị ba khoản gần nhất.
+  TFT không hiện CHO MB, MB LIVE hay bốn số cuối của tài khoản.
+  Mỗi khoản mới ghi một lần và đọc một lần “Giao dịch thành công, đã nhận … đồng.”
+  Nghe lại sẽ phát “Nghe lại giao dịch, đã nhận … đồng.”
+  Đọc tổng vẫn tính tiền trong ngày. Loa sẽ phát “Tổng số tiền hôm nay nhận được là … đồng.”
+  Các lệnh này không cộng thêm tiền. Không chuyển lần nữa chỉ vì loa im.
+• Nút 1 chỉ nghe lại khoản gần nhất trên loa. Nút 2 và 3 tăng, giảm
+  âm lượng. Nút 4 đổi độ sáng. Nút 5 đọc tổng hôm nay. Giữ nút không mở cài Wi-Fi.
+  Giữ nguyên GPIO như V13. Đóng bằng Ctrl+C. Lần sau chỉ chạy 2-Khoi-dong.cmd.
+
+05    DỮ LIỆU VÀ GIỚI HẠN
+
+• Lần chạy đầu của 2-Khoi-dong.cmd lấy mốc từ khoản gần nhất trên SePay.
+  Khoản trước mốc hoặc cùng giây khởi tạo sẽ không được tính. V14 chỉ thống kê
+  dữ liệu từ mốc này. Tổng ngày đầu có thể khác toàn bộ số tiền vào của MB.
+  V13 giữ lịch sử thử, bản chốt và thư mục cũ. V14 tách SQLite và lịch sử loa,
+  cho xuất Excel với cột Mã giao dịch. Giờ Việt Nam UTC+7.
+• V14 gọi HTTPS GET tới userapi.sepay.vn/v2 cho bank-accounts và transactions.
+  Không có lệnh gửi tiền hay hoàn tiền. Kiểm tra sau mỗi lần đọc khoảng 3 giây,
+  cộng thêm độ trễ ngân hàng, SePay và mạng. Khi mở lại, chương trình dùng
+  mốc đã lưu để hỏi giao dịch mới hơn, không tự đọc khoản có trước phiên.
+  Giao dịch qua API mang đúng mã tài khoản và đúng số MB chính mới được xét.
+  Chương trình không lọc nội dung nên khoản cá nhân vào cùng số cũng có thể phát.
+• Khoản hơn 999.999.999 đ hoặc đến trễ quá 120 giây chỉ lưu ở laptop.
+  Khi loa mất kết nối, khoản mới trong phiên có thể được phát khi nối lại
+  nếu còn trong 120 giây. Tránh tắt tiếng hoặc tắt máy khi đang chờ báo.
+  Lỗi mạng, đồng hồ, âm thanh hay dịch vụ có thể gây trễ hoặc bỏ lỡ thông báo.
+  Luôn kiểm tra ứng dụng MB khi cần đối soát.
+• Máy dùng lại bộ giọng Piper đã cài cho V13. Chỉ dữ liệu ánh sáng đi qua
+  MQTT công cộng. Giao dịch và giọng đọc truyền trực tiếp trên LAN có xác thực,
+  không mã hóa nội dung. Chỉ dùng Wi-Fi riêng đáng tin cậy. Không mở cổng Internet.
+  Tường lửa mạng riêng cần cho phép Node.js dùng UDP 19168 và Python dùng
+  TCP/UDP 19167. Giữ tường lửa bật. Wi-Fi khách có thể cách ly loa với máy.
+• Trong phiên 2-Khoi-dong.cmd, chọn Kết nối điện thoại trên Dashboard.
+  Chỉ ghép trong Wi-Fi riêng đáng tin cậy bằng QR và mã 6 số của Dashboard.
+  Giao diện LAN cổng 1882 dùng HTTP. Người ghép có thể
+  xem số tiền, xuất dữ liệu, chốt ngày và điều khiển loa. Đóng phiên sau khi dùng.
+• Không chia sẻ Rieng, tệp đã Build, QR, lịch sử hoặc ZIP đã cấu hình.
+  Khi quay video nên dùng V13 Test, hoặc che QR, số tài khoản và các khoản riêng.
+  Để sao lưu V14, dừng chương trình và giữ riêng cả thư mục V14 đã cấu hình.
+  Bản lưu token Windows nằm ngoài thư mục này. 3-Quen-token.cmd chỉ xóa bản lưu
+  của thư mục hiện tại. Muốn thu hồi quyền truy cập, thực hiện tại SePay.
+
+06    KHI CẦN KIỂM TRA
+
+• Không thấy MB trong chương trình. Xem lại Test mode, công ty, tình trạng
+  liên kết API, số MB chính và quyền của token. V14 không nhận cấu hình chỉ có VA.
+• Báo sai định dạng, sai tài khoản hoặc lỗi HTTPS. V14 dừng chuyển tiếp
+  dữ liệu không khớp. Kiểm tra đồng hồ Windows, mạng và tài khoản SePay.
+  Giữ tệp dữ liệu. Nếu cần hỗ trợ, chỉ gửi dòng báo lỗi đã che thông tin riêng.
+• TFT vẫn là bản thử. Kiểm tra lại dự án Rieng\ESP32 vừa Upload và cổng COM.
+  Nếu CMD còn chờ loa, kiểm tra nguồn, Wi-Fi và thời gian trên ESP32.
+  Cảnh báo MQTT ánh sáng riêng không ngăn loa nhận giao dịch qua LAN.
+• MB đã ghi có nhưng SePay chưa hiện giao dịch. Kiểm tra liên kết MB trên
+  SePay trước. Nếu SePay đã hiện, xem giờ giao dịch, mốc mở V14 và trạng thái.
+  Có số trên Dashboard nhưng loa im thì kiểm tra âm lượng và thử Đọc tổng.
+• Muốn trở về bản thử, đóng V14, mở dự án ESP32 cũ trong VS Code và Upload
+  lại bản cũ, không xóa flash. Chạy Khoi-dong.cmd trong V13 với SePay Test.
+  Không chạy đồng thời hai phiên. Không ghi đè bất kỳ thư mục cũ nào.
+
+TÀI LIỆU SEPAY
+
+https://docs.sepay.vn/ket-noi-mb-api.html
+https://developer.sepay.vn/vi/sepay-api/v2/tao-api-token
+https://developer.sepay.vn/vi/sepay-api/v2/tai-khoan-ngan-hang/danh-sach
+https://developer.sepay.vn/vi/sepay-api/v2/giao-dich/danh-sach
+https://developer.sepay.vn/vi/agents/cli/webhook-listen

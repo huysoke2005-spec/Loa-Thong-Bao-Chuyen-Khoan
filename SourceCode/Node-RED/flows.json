@@ -1,0 +1,785 @@
+[
+  {
+    "id": "ba1750ca01ab0000",
+    "type": "tab",
+    "label": "01 · Loa MB V14",
+    "disabled": false,
+    "info": "V14 Live. Máy tính đọc SePay /v2/transactions. Chỉ có độ rọi đi qua MQTT."
+  },
+  {
+    "id": "ba1750ca01ab0001",
+    "type": "ui_tab",
+    "name": "Loa MB V14",
+    "icon": "graphic_eq",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ba1750ca01ab0003",
+    "type": "ui_group",
+    "name": "Tổng quan",
+    "tab": "ba1750ca01ab0001",
+    "order": 1,
+    "disp": false,
+    "width": "12",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ba1750ca01ab0005",
+    "type": "ui_base",
+    "theme": {
+      "name": "theme-light",
+      "lightTheme": {
+        "baseColor": "#007b68",
+        "baseFont": "Segoe UI,Arial,sans-serif",
+        "edited": true
+      },
+      "themeState": {
+        "base-color": {
+          "value": "#007b68",
+          "edited": true,
+          "default": "#007b68"
+        },
+        "page-titlebar-backgroundColor": {
+          "value": "#102e40",
+          "edited": true,
+          "default": "#102e40"
+        },
+        "page-backgroundColor": {
+          "value": "#eff5f6",
+          "edited": true,
+          "default": "#eff5f6"
+        },
+        "page-sidebar-backgroundColor": {
+          "value": "#ffffff",
+          "edited": true,
+          "default": "#ffffff"
+        },
+        "group-textColor": {
+          "value": "#102e40",
+          "edited": true,
+          "default": "#102e40"
+        },
+        "group-borderColor": {
+          "value": "#dce7e9",
+          "edited": true,
+          "default": "#dce7e9"
+        },
+        "group-backgroundColor": {
+          "value": "#ffffff",
+          "edited": true,
+          "default": "#ffffff"
+        },
+        "widget-textColor": {
+          "value": "#112e3e",
+          "edited": true,
+          "default": "#112e3e"
+        },
+        "widget-backgroundColor": {
+          "value": "#007b68",
+          "edited": true,
+          "default": "#007b68"
+        },
+        "widget-borderColor": {
+          "value": "#e7eeee",
+          "edited": true,
+          "default": "#e7eeee"
+        },
+        "base-font": {
+          "value": "Segoe UI,Arial,sans-serif"
+        }
+      },
+      "angularTheme": {
+        "primary": "teal",
+        "accents": "teal",
+        "warn": "red",
+        "background": "grey",
+        "palette": "light"
+      }
+    },
+    "site": {
+      "name": "Loa MB V14 · Node-RED",
+      "hideToolbar": "false",
+      "allowSwipe": "false",
+      "lockMenu": "false",
+      "allowTempTheme": "false",
+      "dateFormat": "DD/MM/YYYY",
+      "sizes": {
+        "sx": 46,
+        "sy": 44,
+        "cx": 6,
+        "cy": 6,
+        "gx": 18,
+        "gy": 18,
+        "px": 0,
+        "py": 0
+      }
+    }
+  },
+  {
+    "id": "ba1750ca01ab0006",
+    "type": "mqtt-broker",
+    "name": "ESP32 · MQTT TLS",
+    "broker": "test.mosquitto.org",
+    "port": "8886",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": "4",
+    "keepalive": "20",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "closeTopic": "",
+    "willTopic": "",
+    "birthPayload": "",
+    "closePayload": "",
+    "willPayload": "",
+    "birthQos": "0",
+    "closeQos": "0",
+    "willQos": "0",
+    "birthMsg": {},
+    "closeMsg": {},
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": "",
+    "tls": "ba1750ca01ab003d"
+  },
+  {
+    "id": "ba1750ca01ab0007",
+    "type": "ui_template",
+    "z": "ba1750ca01ab0000",
+    "name": "Kiểu toàn trang",
+    "x": 690,
+    "y": 580,
+    "wires": [],
+    "group": "",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "format": "<style>\nhtml,body#nr-dashboard{width:100%!important;height:100%!important;display:block!important;background:var(--loa-bg,#f1f6f6)!important;overflow-x:hidden!important}\nbody#nr-dashboard{overflow-y:auto!important;margin:0!important;scrollbar-gutter:stable}\n#nr-dashboard md-toolbar{display:none!important}\n#nr-dashboard md-content,#nr-dashboard md-content>section.layout-row,#nr-dashboard .masonry-container,\n#nr-dashboard ui-card-panel,#nr-dashboard .nr-dashboard-cardpanel,#nr-dashboard .nr-dashboard-cardcontainer{\n box-sizing:border-box!important;display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;\n width:100%!important;min-width:0!important;max-width:none!important;min-height:0!important;height:auto!important;max-height:none!important;\n border:none!important;border-radius:0!important;transform:none!important;overflow:visible!important;box-shadow:none!important;background:var(--loa-bg,#f1f6f6)!important\n}\n#nr-dashboard .nr-dashboard-cardcontainer{color:var(--loa-ink,#112f40)!important;font:14px/1.48 Inter,Arial,sans-serif!important}\n#nr-dashboard .nr-dashboard-cardcontainer md-card[node-id]{position:relative!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;max-width:none!important;\n width:100%!important;height:165px!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}\n#nr-dashboard md-card[slot] {display:flex!important;justify-content:center;align-items:center}\n#nr-dashboard md-card[slot] .nr-dashboard-gauge,#nr-dashboard md-card[slot] .nr-dashboard-chart{width:100%!important;height:100%!important;min-width:0!important}\n#nr-dashboard md-card[slot] svg{width:100%!important;height:100%!important}\n#nr-dashboard md-card[slot] svg text{font-family:Inter,Arial,sans-serif!important;fill:#112f40!important}\n#nr-dashboard .nr-dashboard-cardcontainer md-card[node-id=\"ba1750ca01ab002e\"]{display:none!important}\n#nr-dashboard md-card[slot] p.label, #nr-dashboard md-card[slot] .nr-dashboard-chart-title{display:none!important}\n#nr-dashboard md-card[slot] .nr-dashboard-chart-container,#nr-dashboard md-card[slot] .nr-dashboard-chart,#nr-dashboard md-card[slot] .nr-dashboard-chart>div{display:block!important;position:relative!important;box-sizing:border-box!important;padding:0!important;margin:0!important;width:100%!important;max-width:100%!important;height:164px!important;max-height:164px!important;min-height:0!important}\n#nr-dashboard md-card[slot=\"chart\"] canvas.chart.chart-line{width:100%!important;height:100%!important}\n#nr-dashboard md-card[slot=\"gauge\"] .nr-dashboard-gauge{margin:0!important;padding:0!important;max-width:100%!important;overflow:visible!important}\n</style>",
+    "templateScope": "global",
+    "storeOutMessages": false,
+    "fwdInMessages": false,
+    "resendOnRefresh": true,
+    "g": "ba1750ca01ab0068",
+    "info": "Node ui_template dùng chung. Dashboard tự áp dụng CSS trên trang khi mở. Không cần dây nối."
+  },
+  {
+    "id": "ba1750ca01ab002a",
+    "type": "mqtt in",
+    "z": "ba1750ca01ab0000",
+    "name": "MQTT · BH1750",
+    "x": 160,
+    "y": 80,
+    "wires": [
+      [
+        "ba1750ca01ab002b"
+      ]
+    ],
+    "topic": "${LOA_LUX_TOPIC}",
+    "qos": "0",
+    "datatype": "buffer",
+    "broker": "ba1750ca01ab0006",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "g": "ba1750ca01ab0065",
+    "info": "Nhận dữ liệu nhị phân từ ESP32 qua MQTT bảo vệ bằng TLS. Tên kênh lấy từ cấu hình riêng khi khởi động."
+  },
+  {
+    "id": "ba1750ca01ab002b",
+    "type": "function",
+    "z": "ba1750ca01ab0000",
+    "name": "Xác thực và giải mã",
+    "x": 420,
+    "y": 120,
+    "wires": [
+      [
+        "ba1750ca01ab002c"
+      ],
+      [
+        "ba1750ca01ab002d"
+      ],
+      [
+        "ba1750ca01ab002e"
+      ]
+    ],
+    "func": "// Bản tin phải đúng kênh, xác thực được và mới hơn lần trước.\nconst now=Date.now();\nlet last=context.get('last')||0;\nif(msg.tick){\n  if(now-(context.get('received')||0)<=6500)return null;\n  const first=!context.get('gap');\n  context.set('gap',true);\n  node.status({fill:'yellow',shape:'ring',text:msg.reason||'Chờ MQTT'});\n  return [{enabled:false,payload:0,className:'lux-missing'},first?{payload:[]}:null,{payload:{value:'—',at:msg.reason||'Chờ MQTT từ ESP32',ok:false}}];\n}\nconst read=global.get('docLux');\nif (msg.retain || typeof read!=='function')return null;\nconst sample=read(msg.payload);\nif(!sample || sample.at<=last)return null;\ncontext.set('received',now);\ncontext.set('gap',false);\ncontext.set('last',sample.at);\nconst value=sample.lx;\nglobal.get('recordLux')(sample.at,value);\n// Nhóm 03 chỉ xem số đo đã được xác thực và thời điểm tiếp nhận.\nflow.set('measured',{lx:value,received:now});\nconst scale=[500,1000,2000,5000,10000,20000,50000,100000,1000000].find(n=>n>=value);\nconst at=new Date(sample.at+7*3600000).toISOString().slice(11,19);\nnode.status({fill:'green',shape:'dot',text:value+' lx · '+at});\nreturn [{payload:value,enabled:true,className:'lux-ok',ui_control:{max:scale}},\n {payload:value,topic:'Độ rọi (lx)',timestamp:sample.at},\n {payload:{value:value.toLocaleString('vi-VN')+' lx',at:'MQTT ESP32 · '+at,received:now,ok:true}}];\n",
+    "outputs": 3,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "noerr": 0,
+    "timeout": 0,
+    "g": "ba1750ca01ab0065",
+    "info": "Từ chối bản tin lưu sẵn, sai xác thực AES-GCM, ngoài cửa sổ thời gian hoặc cũ hơn mẫu vừa nhận. Ba đầu ra lần lượt cấp đồng hồ, biểu đồ và trạng thái của trang."
+  },
+  {
+    "id": "ba1750ca01ab002c",
+    "type": "ui_gauge",
+    "z": "ba1750ca01ab0000",
+    "name": "Gauge · Độ rọi",
+    "x": 690,
+    "y": 60,
+    "wires": [],
+    "group": "ba1750ca01ab0003",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "",
+    "label": "lx",
+    "format": "{{value}}",
+    "min": 0,
+    "max": 500,
+    "colors": [
+      "#3179b3",
+      "#079781",
+      "#dd8722"
+    ],
+    "seg1": "40",
+    "seg2": "350",
+    "diff": false,
+    "g": "ba1750ca01ab0065",
+    "info": "Đơn vị lux (lx). Thang đo mở rộng theo mẫu. Số 0 hợp lệ khi cảm biến bị che."
+  },
+  {
+    "id": "ba1750ca01ab002d",
+    "type": "ui_chart",
+    "z": "ba1750ca01ab0000",
+    "name": "Chart · 5 phút",
+    "x": 690,
+    "y": 120,
+    "wires": [
+      []
+    ],
+    "group": "ba1750ca01ab0003",
+    "order": 3,
+    "width": 11,
+    "height": 4,
+    "label": "",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Chờ số đo từ loa",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "",
+    "removeOlder": "5",
+    "removeOlderPoints": "151",
+    "removeOlderUnit": "60",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#008875",
+      "#4586aa",
+      "#eba327",
+      "#112e3e",
+      "#5dbb96",
+      "#e1684f",
+      "#a94250",
+      "#b3622f",
+      "#8355b2"
+    ],
+    "outputs": 1,
+    "g": "ba1750ca01ab0065",
+    "info": "Biểu đồ nhận thời điểm đo từ ESP32. Khi không còn dữ liệu mới, biểu đồ cũ được xóa."
+  },
+  {
+    "id": "ba1750ca01ab002e",
+    "type": "ui_template",
+    "z": "ba1750ca01ab0000",
+    "name": "Dashboard V14",
+    "x": 690,
+    "y": 180,
+    "wires": [],
+    "group": "ba1750ca01ab0003",
+    "order": 2,
+    "width": 1,
+    "height": 1,
+    "format": "<span></span>\n<script>\n(function(scope){\n scope.$watch('msg',function(m){if(m&&m.payload)window.__loaLux=m.payload;});\n function start(){\n   if(window.__loaMount){window.__loaMount();return}\n   if(document.getElementById('loa-v14-script'))return;\n   var s=document.createElement('script');\n   s.id='loa-v14-script';s.src='/mb/app.js';\n   s.onerror=function(){s.remove();setTimeout(start,2500)};\n   document.head.appendChild(s);\n }\n start();\n})(scope);\n</script>\n",
+    "templateScope": "local",
+    "fwdInMessages": false,
+    "storeOutMessages": false,
+    "resendOnRefresh": true,
+    "g": "ba1750ca01ab0065",
+    "info": "Ghép thông tin MQTT với giao diện Loa MB. Dữ liệu giao dịch và lệnh đi qua các node ở nhóm 02."
+  },
+  {
+    "id": "ba1750ca01ab003d",
+    "type": "tls-config",
+    "name": "Xác minh máy chủ MQTT",
+    "cert": "",
+    "key": "",
+    "ca": "",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "test.mosquitto.org",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  },
+  {
+    "id": "ba1750ca01ab003e",
+    "z": "ba1750ca01ab0000",
+    "name": "Kiểm tra mỗi 2 s",
+    "type": "inject",
+    "props": [
+      {
+        "p": "tick",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "2",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.3,
+    "topic": "",
+    "payloadType": "date",
+    "payload": "",
+    "x": 160,
+    "y": 160,
+    "wires": [
+      [
+        "ba1750ca01ab002b"
+      ]
+    ],
+    "g": "ba1750ca01ab0065",
+    "info": "Inject này chạy định kỳ để phát hiện mất mẫu. Nó không tạo số đo."
+  },
+  {
+    "id": "ba1750ca01ab0047",
+    "z": "ba1750ca01ab0000",
+    "type": "http in",
+    "wires": [
+      [
+        "ba1750ca01ab0048"
+      ]
+    ],
+    "x": 120,
+    "y": 580,
+    "name": "GET · app.js",
+    "method": "get",
+    "url": "/mb/app.js",
+    "upload": false,
+    "swaggerDoc": "",
+    "g": "ba1750ca01ab0068",
+    "info": "Trình duyệt yêu cầu /mb/app.js khi mở Dashboard."
+  },
+  {
+    "id": "ba1750ca01ab0048",
+    "z": "ba1750ca01ab0000",
+    "type": "function",
+    "wires": [
+      [
+        "ba1750ca01ab0049"
+      ]
+    ],
+    "x": 315,
+    "y": 580,
+    "name": "Nạp giao diện",
+    "func": "msg.payload=global.get('readBundle')();\nmsg.headers={'content-type':'application/javascript; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "timeout": 0,
+    "g": "ba1750ca01ab0068",
+    "info": "Ghép giao diện và các chức năng từ thư mục giao-dien."
+  },
+  {
+    "id": "ba1750ca01ab0049",
+    "z": "ba1750ca01ab0000",
+    "type": "http response",
+    "wires": [],
+    "x": 500,
+    "y": 580,
+    "name": "Trả tệp JS",
+    "statusCode": "",
+    "headers": {},
+    "g": "ba1750ca01ab0068",
+    "info": "Trả JavaScript cho trình duyệt trên laptop."
+  },
+  {
+    "id": "ba1750ca01ab004c",
+    "z": "ba1750ca01ab0000",
+    "type": "http in",
+    "wires": [
+      [
+        "ba1750ca01ab004e"
+      ]
+    ],
+    "x": 130,
+    "y": 290,
+    "name": "GET · Tra cứu",
+    "method": "get",
+    "url": "/loa/:item",
+    "upload": false,
+    "swaggerDoc": "",
+    "g": "ba1750ca01ab0066",
+    "info": "Đọc trạng thái, lịch sử hoặc tổng kết ngày tại V14."
+  },
+  {
+    "id": "ba1750ca01ab004d",
+    "z": "ba1750ca01ab0000",
+    "type": "http in",
+    "wires": [
+      [
+        "ba1750ca01ab004e"
+      ]
+    ],
+    "x": 130,
+    "y": 350,
+    "name": "POST · Thao tác",
+    "method": "post",
+    "url": "/loa/:item",
+    "upload": false,
+    "swaggerDoc": "",
+    "g": "ba1750ca01ab0066",
+    "info": "Nhận yêu cầu từ người dùng như chỉnh âm lượng, phát lại, ghép điện thoại, chốt ngày hoặc nhập CSV."
+  },
+  {
+    "id": "ba1750ca01ab004e",
+    "z": "ba1750ca01ab0000",
+    "type": "function",
+    "wires": [
+      [
+        "ba1750ca01ab004f"
+      ]
+    ],
+    "x": 420,
+    "y": 320,
+    "name": "Loa và SQLite · V14",
+    "func": "const result=global.get('loa').http(msg);\nif(msg.req.url.split('?')[0]==='/loa/state')node.status({fill:'green',shape:'ring',text:'V14 · nội bộ'});\nreturn result;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "timeout": 0,
+    "g": "ba1750ca01ab0066",
+    "info": "Xử lý ngay trong V14. Dùng chung phiên ghép loa và cơ sở dữ liệu SQLite với tab 02."
+  },
+  {
+    "id": "ba1750ca01ab004f",
+    "z": "ba1750ca01ab0000",
+    "type": "http response",
+    "wires": [],
+    "x": 700,
+    "y": 320,
+    "name": "Trả kết quả",
+    "statusCode": "",
+    "headers": {},
+    "g": "ba1750ca01ab0066",
+    "info": "Trả phản hồi HTTP cho giao diện. Kiểm tra trên thiết bị khi demo thao tác thực tế."
+  },
+  {
+    "id": "ba1750ca01ab005a",
+    "type": "inject",
+    "z": "ba1750ca01ab0000",
+    "wires": [
+      [
+        "ba1750ca01ab005b"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payloadType": "date",
+    "payload": "",
+    "name": "Xem trạng thái",
+    "x": 150,
+    "y": 460,
+    "g": "ba1750ca01ab0067",
+    "info": "Nhấn ô vuông bên trái để lấy một lần. Không phát âm thanh, đổi âm lượng hay tạo mẫu."
+  },
+  {
+    "id": "ba1750ca01ab005b",
+    "type": "function",
+    "z": "ba1750ca01ab0000",
+    "wires": [
+      [
+        "ba1750ca01ab005c"
+      ]
+    ],
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "func": "let s=null;\ntry { s=global.get('loa').state() } catch {}\nconst measured=flow.get('measured');\nconst now=Date.now();\nconst age=now-measured?.received;\nconst fresh=age>=0 && age<=6500;\nconst on=s?.online===true;\nconst count=v=>Number.isSafeInteger(v) && v>=0 ? v : null;\nconst flag=v=>typeof v==='boolean' ? v : null;\nconst view={\n    doRoi_lx:fresh ? count(measured.lx) : null,\n    amLuong_pct:on ? count(s.device?.volume) : null,\n    ngay:/^\\d{4}-\\d{2}-\\d{2}$/.test(s?.daily?.day) ? s.daily.day : null,\n    soGiaoDich:count(s?.daily?.n),\n    tongNgay_VND:count(s?.daily?.total),\n    loaKetNoi:flag(s?.online),\n    mqttLoa:on ? flag(s.device?.mqtt) : null,\n    mqttMay:flag(s?.services?.mqtt),\n    coV14:s!==null\n};\nconst stamp=new Date(now+7*3600000).toISOString().slice(11,19);\nconst wait=!s?'Chờ V14':!on?'Chờ ESP32':!fresh?'Chờ lux':'';\nnode.status({fill:wait?'yellow':'green',shape:wait?'ring':'dot',text:(wait||'Đã xem')+' · '+stamp});\nreturn {payload:view};",
+    "name": "Chọn dữ liệu hiển thị",
+    "x": 420,
+    "y": 460,
+    "g": "ba1750ca01ab0067",
+    "info": "Dữ liệu tối thiểu phục vụ trình diễn. Không xuất mã ghép, khóa hay nội dung webhook."
+  },
+  {
+    "id": "ba1750ca01ab005c",
+    "type": "debug",
+    "z": "ba1750ca01ab0000",
+    "wires": [],
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "name": "Debug · Kết quả",
+    "x": 670,
+    "y": 460,
+    "g": "ba1750ca01ab0067",
+    "info": "Xem msg.payload trong thẻ Debug. Chỉ có số đo, tổng ngày, số giao dịch, âm lượng và trạng thái kết nối."
+  },
+  {
+    "id": "ba1750ca01ab0065",
+    "type": "group",
+    "z": "ba1750ca01ab0000",
+    "name": "01    Ánh sáng   /   BH1750 từ ESP32 qua MQTT",
+    "style": {
+      "stroke": "#6db6a7",
+      "fill": "#edf9f6",
+      "label": true,
+      "color": "#006052",
+      "label-position": "nw"
+    },
+    "nodes": [
+      "ba1750ca01ab002a",
+      "ba1750ca01ab003e",
+      "ba1750ca01ab002b",
+      "ba1750ca01ab002c",
+      "ba1750ca01ab002d",
+      "ba1750ca01ab002e"
+    ],
+    "x": 30,
+    "y": 20,
+    "w": 920,
+    "h": 200
+  },
+  {
+    "id": "ba1750ca01ab0066",
+    "type": "group",
+    "z": "ba1750ca01ab0000",
+    "name": "02    Giao dịch và điều khiển loa   /   API nội bộ",
+    "style": {
+      "stroke": "#85acd6",
+      "fill": "#f0f6fd",
+      "label": true,
+      "color": "#23598a",
+      "label-position": "nw"
+    },
+    "nodes": [
+      "ba1750ca01ab004c",
+      "ba1750ca01ab004d",
+      "ba1750ca01ab004e",
+      "ba1750ca01ab004f"
+    ],
+    "x": 30,
+    "y": 245,
+    "w": 920,
+    "h": 148
+  },
+  {
+    "id": "ba1750ca01ab0067",
+    "type": "group",
+    "z": "ba1750ca01ab0000",
+    "name": "03    Kiểm tra nhanh   /   Bấm ô bên trái rồi xem Debug",
+    "style": {
+      "stroke": "#d8ae56",
+      "fill": "#fff8e8",
+      "label": true,
+      "color": "#88570b",
+      "label-position": "nw"
+    },
+    "nodes": [
+      "ba1750ca01ab005a",
+      "ba1750ca01ab005b",
+      "ba1750ca01ab005c"
+    ],
+    "x": 30,
+    "y": 415,
+    "w": 920,
+    "h": 100
+  },
+  {
+    "id": "ba1750ca01ab0068",
+    "type": "group",
+    "z": "ba1750ca01ab0000",
+    "name": "04    Giao diện   /   Tệp ứng dụng và kiểu trang",
+    "style": {
+      "stroke": "#ada3cd",
+      "fill": "#f7f4fc",
+      "label": true,
+      "color": "#64468e",
+      "label-position": "nw"
+    },
+    "nodes": [
+      "ba1750ca01ab0047",
+      "ba1750ca01ab0048",
+      "ba1750ca01ab0049",
+      "ba1750ca01ab0007"
+    ],
+    "x": 30,
+    "y": 535,
+    "w": 920,
+    "h": 96
+  },
+  {
+    "id": "a35a94cd2421b300",
+    "type": "tab",
+    "disabled": false,
+    "label": "02 · Đồng bộ ESP32 qua LAN",
+    "info": "V14 Live. Máy tính đọc SePay /v2/transactions. Chỉ có độ rọi đi qua MQTT."
+  },
+  {
+    "id": "a35a94cd2421b306",
+    "z": "ba1750ca01ab0000",
+    "type": "status",
+    "name": "Trạng thái MQTT",
+    "x": 150,
+    "y": 300,
+    "wires": [
+      [
+        "a35a94cd2421b307"
+      ]
+    ],
+    "scope": [
+      "ba1750ca01ab002a"
+    ],
+    "g": "b1200000ad120002"
+  },
+  {
+    "id": "a35a94cd2421b307",
+    "z": "ba1750ca01ab0000",
+    "type": "function",
+    "name": "Theo dõi kết nối",
+    "x": 400,
+    "y": 300,
+    "wires": [],
+    "func": "const ok = msg.status.fill === \"green\" && msg.status.shape === \"dot\";\nflow.set(\"daKetNoi\",ok);\nglobal.get(\"brokerStatus\")(ok);\nnode.status({fill: ok?\"green\":\"red\",shape:ok?\"dot\":\"ring\",text:ok?\"MQTT đã kết nối\":\"MQTT chưa kết nối\"});\nreturn null;",
+    "initialize": "flow.set(\"daKetNoi\",false);\nglobal.get(\"brokerStatus\")(false);",
+    "finalize": "",
+    "outputs": 0,
+    "noerr": 0,
+    "timeout": 0,
+    "libs": [],
+    "g": "b1200000ad120002"
+  },
+  {
+    "id": "a726acd3bfca1202",
+    "type": "udp in",
+    "z": "a35a94cd2421b300",
+    "name": "ESP32 • UDP 19168",
+    "x": 160,
+    "y": 440,
+    "wires": [
+      [
+        "a726acd3bfca1203"
+      ]
+    ],
+    "port": "19168",
+    "iface": "",
+    "ipv": "udp4",
+    "multicast": "false",
+    "group": "",
+    "datatype": "buffer",
+    "g": "b1200000ad120003"
+  },
+  {
+    "id": "a726acd3bfca1203",
+    "type": "function",
+    "z": "a35a94cd2421b300",
+    "name": "Xác thực và gửi giao dịch qua LAN",
+    "x": 470,
+    "y": 440,
+    "wires": [
+      [
+        "a726acd3bfca1204"
+      ]
+    ],
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "func": "const data = global.get('loa').udp(msg.payload, msg.ip, msg.port);\nif (!data) return null;\nmsg.payload = data;\nreturn msg;",
+    "g": "b1200000ad120003"
+  },
+  {
+    "id": "a726acd3bfca1204",
+    "type": "udp out",
+    "z": "a35a94cd2421b300",
+    "name": "Gửi lệnh về loa",
+    "x": 765,
+    "y": 440,
+    "wires": [],
+    "port": "",
+    "addr": "",
+    "ipv": "udp4",
+    "iface": "",
+    "outport": "",
+    "base64": false,
+    "multicast": "false",
+    "g": "b1200000ad120003"
+  },
+  {
+    "id": "b1200000ad120002",
+    "type": "group",
+    "z": "ba1750ca01ab0000",
+    "name": "Kết nối MQTT của cảm biến",
+    "style": {
+      "label": true,
+      "fill": "#e8edff",
+      "fill-opacity": "0.35",
+      "stroke": "#79a9ce",
+      "color": "#134053"
+    },
+    "nodes": [
+      "a35a94cd2421b306",
+      "a35a94cd2421b307"
+    ],
+    "x": 25,
+    "y": 255,
+    "w": 870,
+    "h": 100
+  },
+  {
+    "id": "b1200000ad120003",
+    "type": "group",
+    "z": "a35a94cd2421b300",
+    "name": "ESP32 / LAN có xác thực",
+    "style": {
+      "label": true,
+      "fill": "#fff4d2",
+      "fill-opacity": "0.35",
+      "stroke": "#d2aa32",
+      "color": "#134053"
+    },
+    "nodes": [
+      "a726acd3bfca1202",
+      "a726acd3bfca1203",
+      "a726acd3bfca1204"
+    ],
+    "x": 25,
+    "y": 375,
+    "w": 870,
+    "h": 120
+  }
+]

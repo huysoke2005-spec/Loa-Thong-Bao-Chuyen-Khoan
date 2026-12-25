@@ -1,0 +1,28 @@
+﻿LOA CHUYỂN KHOẢN V13  /  R1.1
+PHIẾU IN 3D  •  1 BỘ VỎ HỞ LƯNG
+
+Bộ vỏ gồm 4 tệp STL, tổng cộng 5 chi tiết rời.
+Hậu tố x1 và x2 trong tên tệp là số lượng cần in.
+Mỗi tệp chỉ chứa 1 chi tiết. Vui lòng nhân đôi kẹp loa 06 trong phần mềm cắt lớp.
+
+SỐ LƯỢNG VÀ HƯỚNG IN
+
+03-Than-ho-lung-R1.1-x1.stl    1 thân, úp mặt trước xuống bàn, lưng hở hướng lên.
+04-Noc-x1.stl                  1 nóc, úp mặt ngoài xuống bàn, các trụ hướng lên.
+05-Nep-5-nut-x1.stl            1 nẹp giữ 5 nút, đặt nằm phẳng.
+06-Kep-loa-x2.stl              2 kẹp giống nhau, đặt nằm phẳng.
+
+KÍCH THƯỚC VÀ CÀI ĐẶT
+
+• Đơn vị mm, tỉ lệ 100% ở cả ba trục. Giữ hướng đặt sẵn trong STL.
+• Kiểm tra thân 03 trong phần mềm trước khi in. Kích thước X × Y × Z là 95 × 123 × 85 mm.
+• Giữ nguyên thiết kế hở lưng và in rời từng chi tiết. Không thêm nắp sau.
+• Đề xuất in FDM bằng PLA, đầu phun 0,4 mm, lớp 0,2 mm, 3 đường thành và infill 20%.
+• Ưu tiên mặt trước và nóc sạch, đều màu. Xác nhận màu nhựa với khách trước khi in.
+
+KIỂM TRA TRƯỚC KHI GIAO
+
+• Xem trước lớp bắc cầu ở khe USB bên hông. Thêm đỡ cục bộ nếu cần, rồi gỡ sạch.
+• Giữ thông các lỗ lưới loa, lỗ nút nhấn, lỗ cảm biến và khe USB.
+• Giữ nguyên các lỗ mồi Ø1,7 mm trong trụ nhựa. Không khoan rộng hay khoan xuyên.
+• Kiểm đủ 1 thân, 1 nóc, 1 nẹp và 2 kẹp loa. Vui lòng đóng túi riêng các chi tiết nhỏ.
