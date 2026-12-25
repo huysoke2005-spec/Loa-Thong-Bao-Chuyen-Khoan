@@ -169,19 +169,6 @@ flowchart TD
 | **Nút 5 – Đọc tổng ngày** | Chân trên | D15 |
 | | Chân đối bên dưới | GND |
 
-## Hướng dẫn vận hành mô hình
-
-**Yêu cầu:** laptop Windows đã thiết lập dự án V14 Live, Node-RED, Python, Piper và cấu hình SePay riêng; ESP32 đã nạp firmware V14.7 theo sơ đồ chân trên. Laptop và loa cần cùng mạng Wi-Fi có Internet. Đây là hướng dẫn sử dụng bản chạy đã cấu hình, không phải quy trình cài đặt mới chỉ từ tài liệu README.
-
-1. Cắm USB để cấp nguồn cho ESP32.
-2. Trên laptop, mở thư mục dự án đang sử dụng, chạy `2-Khoi-dong.cmd` và đợi báo sẵn sàng.
-3. Mở trình duyệt tại `http://127.0.0.1:1890/ui/`; kiểm tra kết nối loa, MQTT và SePay.
-4. Để kết nối điện thoại, đưa điện thoại vào cùng Wi-Fi, chọn **Kết nối điện thoại** trên Dashboard và làm theo hướng dẫn ghép nối.
-5. Thử các nút nhấn, đọc tổng trong ngày, nghe lại giao dịch và che/mở cảm biến BH1750.
-6. Khi kết thúc, dừng dịch vụ bằng Ctrl+C, sau đó ngắt USB nếu cần.
-
-Nếu Dashboard không mở, kiểm tra cửa sổ CMD và địa chỉ local; nếu doanh thu hôm nay bằng 0 sau 00:00, kiểm tra lịch sử theo ngày trước thay vì nhập lại dữ liệu.
-
 ## Kết quả
 
 ### 1. Mô hình phần cứng
