@@ -193,20 +193,6 @@ Dashboard được bố trí thành các khu vực chính:
 
 <img alt="DB2" src="https://github.com/user-attachments/assets/73d72e93-b865-4b2b-ba23-e54a2a79496e" width="90%">
 
-### 3. Kết quả kiểm thử
-
-
-| Hạng mục | Kết quả đã ghi nhận |
-| :--- | :--- |
-| Giao dịch thực (V14 Live, 22/12/2026) | Kiểm thử chuyển khoản 2.000 đ: loa đọc đúng số tiền, Dashboard cập nhật giao dịch. |
-| Nghe lại, đọc tổng, cảm biến và khởi động lại (V14 Live) | Đã kiểm tra nghe lại, tổng tiền trong ngày, phản ứng cảm biến và giữ lịch sử khi khởi động lại. |
-| Firmware ESP32 V14.7 (24/12/2026) | Đã nạp vào ESP32 và xác nhận cả năm nút đúng chức năng sau khi thay đổi nút số 5. |
-| Dashboard V14.8.2 | Đã cập nhật trên laptop; kiểm tra xuất Excel với dữ liệu mẫu, tổng tiền và số giao dịch đúng. |
-| Mô hình phần cứng | Đã lắp ráp màn hình, loa, cảm biến, nút nhấn và ESP32 trong vỏ in 3D. |
-| Điện thoại | Đã kiểm thử ghép nối và điều khiển trực tiếp trong các phiên bản trước; bản hiện tại giữ phương án kết nối cùng Wi-Fi. |
-| Kiểm tra dữ liệu lịch sử ở V13 | Nhập lại cùng một CSV, bỏ qua 27 bản ghi trùng và không làm thay đổi tổng tiền thử nghiệm 3.170.000 đ. Đây là kiểm thử nhập CSV lịch sử, không phải 27 giao dịch thực hoặc kiểm thử API V14.8.2. |
-
-Các kết quả trên ghi nhận những lần thử cụ thể; chưa dùng để kết luận độ ổn định dài hạn hoặc khả năng khôi phục sau sự cố mất Wi-Fi trong khi ESP32 vẫn được cấp nguồn. Nên dùng dữ liệu thử hoặc video đã che thông tin riêng khi trình diễn công khai.
 
 ## Kết luận và hướng phát triển
 
