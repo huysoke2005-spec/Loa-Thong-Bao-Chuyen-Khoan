@@ -189,6 +189,10 @@ Dashboard được bố trí thành các khu vực chính:
 | Thống kê | Tổng số tiền, số giao dịch, giao dịch lớn nhất, nhỏ nhất, khung giờ nhiều giao dịch nhất và bộ lọc thời gian. |
 | Giao dịch | Lịch sử giao dịch, tìm kiếm mã giao dịch hoặc số tiền và xuất Excel. |
 
+<img alt="DB1" src="https://github.com/user-attachments/assets/50799803-6fc5-484f-8315-2081f425ba27" width="90%">
+
+<img alt="DB2" src="https://github.com/user-attachments/assets/73d72e93-b865-4b2b-ba23-e54a2a79496e" width="90%">
+
 ### 3. Kết quả kiểm thử
 
 
