@@ -46,7 +46,7 @@ Từ đó, em hướng tới xây dựng một thiết bị thông báo chuyển
 | 1. ESP32 Devkit V1 | 2. TFT ILI9341 2.4 inch | **3. BH1750 GY-302** | **4. Module MAX98357A** |
 | :---: | :---: | :---: | :---: |
 | <img src="https://github.com/user-attachments/assets/17ba51f1-1d18-4823-a3a3-2cb74f1aa5f9" width="220" alt="ESP32"> | <img src="https://github.com/user-attachments/assets/5249714f-3d61-497d-b4d7-77f7870ee992" width="220" alt="TFT"> | <img src="https://github.com/user-attachments/assets/3459dceb-3d8b-4f52-9411-4d49602839ef" width="220" alt="BH1750"> | <img src="https://github.com/user-attachments/assets/dd238bcb-eb12-488d-a36b-2bf195c1104b" width="220" alt="MAX"> |
-| **5. Loa 4Ω 3W** | **6. Nút nhấn 4 chân** | **7. Điện trở 1 kΩ** | **8. Pin Lipo 803040 3.7V** |
+| **5. Loa 4Ω 3W** | **6. Nút nhấn 4 chân** | **7. Điện trở 1 kΩ** | **8. Dây Dupont** |
 | <img src="https://github.com/user-attachments/assets/084d9cc6-7cc1-44ea-a327-5b5a5fc529cc" width="220" alt="LOA"> | <img src="https://github.com/user-attachments/assets/7d6f8bfd-e6b3-4ed7-a559-c39d2e9015da" width="220" alt="NutNhan"> | <img src="https://github.com/user-attachments/assets/67d563f2-e46e-4b03-8e0d-2a29a36c8832" width="220" alt="DienTro"> | <img src="https://github.com/user-attachments/assets/2702fddb-9880-4850-9529-fb5055799507" width="220" alt="Dupont"> |
 
 
