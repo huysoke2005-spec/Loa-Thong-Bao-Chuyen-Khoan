@@ -101,7 +101,7 @@ BH1750 đo độ rọi môi trường và gửi số đo cho ESP32 qua I²C. ESP
 
 ### 1. Sơ đồ khối hệ thống
 
-<img src="images/so-do-khoi.png" alt="Sơ đồ khối hệ thống loa chuyển khoản ESP32" width="100%">
+<img src="images/so-do-khoi.png" alt="Sơ đồ khối hệ thống loa chuyển khoản ESP32" width="90%">
 
 ### 2. Lưu đồ thuật toán tổng quát
 
@@ -131,7 +131,7 @@ flowchart TD
 
 ## Sơ đồ chân và đấu nối
 
-<img src="https://github.com/user-attachments/assets/89ba8858-3f16-4917-bc6c-4d3e3d033d0d" alt="SoDo"  width="100%">
+<img src="https://github.com/user-attachments/assets/89ba8858-3f16-4917-bc6c-4d3e3d033d0d" alt="SoDo"  width="90%">
 
 ### Bảng kết nối các linh kiện
 
