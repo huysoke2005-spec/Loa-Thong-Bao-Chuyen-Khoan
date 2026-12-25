@@ -1,0 +1,37 @@
+# Cấu hình, xác thực và dữ liệu cá nhân - không commit
+.env
+.env.*
+!.env.example
+Rieng/
+rieng/
+Du-lieu/
+du-lieu/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.pem
+*.key
+*.log
+flows_cred.json
+*_cred.json
+**/wifi_config.h
+**/broker_config.h
+**/secrets.h
+**/credentials.json
+**/node_modules/
+**/.pio/
+**/.venv/
+**/__pycache__/
+
+# Header sinh riêng khi ghép thiết bị
+**/mb_qr.h
+**/dashboard_key.h
+**/lux_config.h
+**/giong_lan.h
+**/ghep.json
+*.dpapi
+.cai-*/
