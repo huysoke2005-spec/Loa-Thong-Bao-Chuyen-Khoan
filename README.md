@@ -131,22 +131,6 @@ flowchart TD
 
 ## Sơ đồ chân và đấu nối
 
-<img src="images/so-do-chan.png" alt="Sơ đồ nối dây ESP32, TFT, MAX98357A, BH1750 và năm nút nhấn" width="100%">
-
-<p align="center"><i>Hình 2. Sơ đồ chân cắm minh họa theo phong cách Fritzing, dựa trên kết nối của mô hình.</i></p>
-
-| Module | Chân module | Chân ESP32 |
-| :--- | :--- | :--- |
-| TFT ILI9341 | VCC, GND | 3V3, GND |
-| | CS, RESET, DC | GPIO27, GPIO26, GPIO25 |
-| | SDI/MOSI, SCK, SDO/MISO | GPIO23, GPIO18, GPIO19 |
-| | LED | GPIO5 qua điện trở 1 kΩ |
-| BH1750 | VCC, GND, ADDR | 3V3, GND, GND |
-| | SDA, SCL | GPIO21, GPIO22 |
-| MAX98357A | VIN, GND | VIN (5 V từ USB), GND |
-| | DIN, BCLK, LRC/WS | GPIO14, GPIO32, GPIO33 |
-| Loa | Hai dây loa | SPK+ và SPK− của MAX98357A |
-
 ### Bảng kết nối các linh kiện
 
 | Thiết bị | Chân linh kiện | Chân kết nối |
