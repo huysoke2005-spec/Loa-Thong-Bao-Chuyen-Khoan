@@ -102,10 +102,169 @@ BH1750 đo độ rọi môi trường và gửi số đo cho ESP32 qua I²C. ESP
 - Điều khiển âm lượng, độ sáng, nghe lại và đọc tổng; trạng thái từ ESP32 được phản hồi về Dashboard.
 - Hỗ trợ giao diện sáng/tối và ghép điện thoại cùng Wi-Fi.
 
-## Sơ đồ khối
+## Sơ đồ khối và lưu đồ thuật toán
 
-<img width="700" height="450" alt="SoDoKhoi" src="https://github.com/user-attachments/assets/2b20461f-f076-44ef-8a02-8cdf1a1f11fb" />
+### 1. Sơ đồ khối hệ thống
 
+<img src="images/so-do-khoi.png" alt="Sơ đồ khối hệ thống loa chuyển khoản ESP32" width="100%">
+
+<p align="center"><i>Hình 1. Sơ đồ khối hệ thống loa thông báo chuyển khoản sử dụng ESP32.</i></p>
+
+#### Các giao thức truyền thông
+
+| Giao thức | Đường truyền | Mục đích |
+| :--- | :--- | :--- |
+| HTTPS | SePay Live ↔ Python | Truy vấn dữ liệu giao dịch từ dịch vụ SePay. |
+| MQTT | ESP32 → Broker online → Node-RED | Gửi độ rọi của cảm biến BH1750. |
+| UDP | Node-RED ↔ ESP32 (Wi-Fi nội bộ) | Truyền dữ liệu giao dịch, lệnh điều khiển và phản hồi trạng thái. |
+| TCP | ESP32 ↔ dịch vụ Piper (laptop) | Gửi yêu cầu đọc, nhận dữ liệu âm thanh PCM. |
+| HTTP | Trình duyệt ↔ Dashboard | Giám sát và điều khiển trong mạng nội bộ. |
+| I²C | ESP32 ↔ BH1750 | Đọc độ rọi. |
+| SPI | ESP32 → TFT ILI9341 | Cập nhật nội dung hiển thị. |
+| PWM | ESP32 → chân LED TFT | Điều chỉnh độ sáng đèn nền. |
+| I²S | ESP32 → MAX98357A | Truyền tín hiệu âm thanh số. |
+
+**Lưu ý:** MQTT Broker chỉ phục vụ truyền dữ liệu cảm biến ánh sáng trong kiến trúc hiện tại. Dữ liệu giao dịch thực được xử lý trên laptop và gửi đến ESP32 qua mạng nội bộ, không gửi thông tin thanh toán qua broker MQTT công cộng.
+
+### 2. Lưu đồ thuật toán tổng quát
+
+```mermaid
+flowchart TD
+    A([Bắt đầu]) --> B["Khởi tạo ESP32, TFT, BH1750 và các nút"]
+    B --> C["Kết nối Wi-Fi, MQTT và dịch vụ trên laptop"]
+    C --> D["Python truy vấn giao dịch từ SePay"]
+    D --> E{"Có giao dịch tiền vào mới hợp lệ?"}
+    E -->|Có| F["Lưu vào SQLite và cập nhật Dashboard"]
+    F --> G["Gửi giao dịch đến ESP32 qua UDP"]
+    G --> H["Cập nhật TFT, yêu cầu Piper và phát thông báo"]
+    E -->|Không| I["Tiếp tục theo dõi"]
+    H --> I
+    I --> D
+    C --> J["Đọc BH1750"]
+    J --> K{"Chế độ sáng tự động?"}
+    K -->|Có| L["Điều chỉnh đèn nền TFT"]
+    K -->|Không| M["Giữ mức sáng thủ công"]
+    L --> N["Gửi độ rọi qua MQTT"]
+    M --> N
+    N --> J
+    C --> O["Nhận nút nhấn hoặc lệnh từ Dashboard"]
+    O --> P["Thực thi và phản hồi trạng thái"]
+    P --> O
+```
+
+Ba nhánh giao dịch, cảm biến và điều khiển hoạt động lặp lại; lưu đồ mô tả logic tổng quát chứ không phải một luồng thực thi tuần tự duy nhất.
+
+## Sơ đồ chân và đấu nối
+
+<img src="images/so-do-chan.png" alt="Sơ đồ nối dây ESP32, TFT, MAX98357A, BH1750 và năm nút nhấn" width="100%">
+
+<p align="center"><i>Hình 2. Sơ đồ chân cắm minh họa theo phong cách Fritzing, dựa trên kết nối của mô hình.</i></p>
+
+| Module | Chân module | Chân ESP32 |
+| :--- | :--- | :--- |
+| TFT ILI9341 | VCC, GND | 3V3, GND |
+| | CS, RESET, DC | GPIO27, GPIO26, GPIO25 |
+| | SDI/MOSI, SCK, SDO/MISO | GPIO23, GPIO18, GPIO19 |
+| | LED | GPIO5 qua điện trở 1 kΩ |
+| BH1750 | VCC, GND, ADDR | 3V3, GND, GND |
+| | SDA, SCL | GPIO21, GPIO22 |
+| MAX98357A | VIN, GND | VIN (5 V từ USB), GND |
+| | DIN, BCLK, LRC/WS | GPIO14, GPIO32, GPIO33 |
+| Loa | Hai dây loa | SPK+ và SPK− của MAX98357A |
+
+Các chân cảm ứng của TFT, SD/GAIN của MAX98357A không sử dụng trong cách đấu đã chọn. Nối chung GND các module; không nối chung VIN với 3V3. Hai dây loa phải nối vào cặp ngõ ra SPK+/SPK−; không nối một cực loa về GND. Khi tháo lắp cần ngắt nguồn USB và đối chiếu tên chân trên từng module thật.
+
+## Cấu trúc repository
+
+```text
+.
+├── README.md
+├── images/
+│   ├── so-do-khoi.png
+│   ├── so-do-chan.png
+│   ├── mo-hinh-r1.1.png
+│   └── lap-tft-thuc-te.webp
+├── SourceCode/
+│   ├── Mau-ESP32/       # Firmware PlatformIO V14.7
+│   ├── Node-RED/        # Flow, giao diện, phụ thuộc Dashboard
+│   ├── giong/           # Dịch vụ tổng hợp và truyền giọng đọc
+│   ├── sepay_live.py    # Truy vấn, xử lý giao dịch và SQLite
+│   ├── BAT-DAU.txt      # Hướng dẫn cài đặt bản tham khảo
+│   └── 2-Khoi-dong.cmd  # Launcher Windows
+└── Model3D/             # STL và phiếu in vỏ R1.1
+```
+
+Mã nguồn trong `SourceCode` là bản tham khảo V14.8.2 được tách từ bộ tài liệu dự án, không phải bản sao thư mục đang hoạt động trên laptop. Các tệp tạo riêng khi cấu hình (Wi-Fi, broker, QR, khóa ký/ghép điện thoại, cơ sở dữ liệu) không có trong repository. Tham khảo [hướng dẫn gốc](SourceCode/BAT-DAU.txt) trước khi cài; bản tham khảo sử dụng cấu hình và bộ Piper của V13 đã có trên máy. Không nạp trực tiếp thư mục `Mau-ESP32` khi chưa tạo các header cấu hình riêng. Không mở cổng Node-RED hoặc các dịch vụ loa ra Internet.
+
+- PlatformIO: board `esp32doit-devkit-v1`, platform `espressif32 @ 6.12.0`, Arduino framework.
+- Node-RED Dashboard: `node-red-dashboard 3.6.6` theo manifest, giữ đúng phụ thuộc đã chọn.
+- Giọng Piper: `vi_VN-vais1000-medium`; engine và model không nằm trong repository. Xem [ghi công và thông tin giấy phép](SourceCode/Ghi-cong.txt).
+- Các giấy phép Inter, ExcelJS, QR Code Generator được giữ nguyên trong thư mục `SourceCode/Node-RED`.
+
+## Hướng dẫn vận hành mô hình
+
+**Yêu cầu:** laptop Windows đã thiết lập dự án V14 Live, Node-RED, Python, Piper và cấu hình SePay riêng; ESP32 đã nạp firmware V14.7 theo sơ đồ chân trên. Laptop và loa cần cùng mạng Wi-Fi có Internet. Đây là hướng dẫn sử dụng bản chạy đã cấu hình, không phải quy trình cài đặt mới chỉ từ tài liệu README.
+
+1. Cắm USB để cấp nguồn cho ESP32.
+2. Trên laptop, mở thư mục dự án đang sử dụng, chạy `2-Khoi-dong.cmd` và đợi báo sẵn sàng.
+3. Mở trình duyệt tại `http://127.0.0.1:1890/ui/`; kiểm tra kết nối loa, MQTT và SePay.
+4. Để kết nối điện thoại, đưa điện thoại vào cùng Wi-Fi, chọn **Kết nối điện thoại** trên Dashboard và làm theo hướng dẫn ghép nối.
+5. Thử các nút nhấn, đọc tổng trong ngày, nghe lại giao dịch và che/mở cảm biến BH1750.
+6. Khi kết thúc, dừng dịch vụ bằng Ctrl+C, sau đó ngắt USB nếu cần.
+
+Nếu Dashboard không mở, kiểm tra cửa sổ CMD và địa chỉ local; nếu doanh thu hôm nay bằng 0 sau 00:00, kiểm tra lịch sử theo ngày trước thay vì nhập lại dữ liệu.
+
+## Kết quả
+
+### 1. Mô hình phần cứng
+
+Vỏ được thiết kế theo bản R1.1 (kích thước danh định 95 × 85 × 125 mm), gồm thân vỏ hở lưng, nóc, nẹp giữ 5 nút nhấn và hai kẹp loa. Mặt trước bố trí TFT và lưới loa; mặt trên bố trí nút nhấn và cảm biến BH1750. Mặt sau để hở nhằm thuận tiện kiểm tra và trình diễn dây nối.
+
+| Bản thiết kế và bố trí linh kiện | Ảnh thực tế trong quá trình lắp màn hình |
+| :---: | :---: |
+| <img src="images/mo-hinh-r1.1.png" width="510" alt="Minh họa thiết kế vỏ R1.1"> | <img src="images/lap-tft-thuc-te.webp" width="270" alt="Ảnh lắp đặt TFT trên vỏ in 3D"> |
+
+*Mô hình 3D là hình minh họa thiết kế; ảnh bên phải ghi lại bước lắp TFT, không phải ảnh chụp toàn bộ thiết bị đã hoàn thiện.*
+
+### 2. Dashboard Node-RED V14.8.2
+
+Dashboard được bố trí thành các khu vực chính:
+
+| Khu vực | Nội dung hiển thị hoặc điều khiển |
+| :--- | :--- |
+| Tổng quan | Doanh thu hôm nay, số giao dịch, trạng thái Loa/MQTT/SePay, âm lượng, độ sáng, bảy hoạt động mới nhất. |
+| Ánh sáng | Đồng hồ độ rọi (lux), biểu đồ thay đổi ánh sáng và độ sáng màn hình. |
+| Thống kê | Tổng tiền, số giao dịch, giao dịch lớn nhất, nhỏ nhất, khung giờ nhiều giao dịch nhất và bộ lọc thời gian. |
+| Giao dịch | Lịch sử, tìm theo mã giao dịch hoặc số tiền, chốt ngày và xuất Excel. |
+
+*Ảnh giao diện Dashboard đang chạy và video demo hoàn chỉnh được bổ sung sau khi kiểm tra, che dữ liệu giao dịch và mã ghép nối cá nhân.*
+
+### 3. Kết quả kiểm thử
+
+
+| Hạng mục | Kết quả đã ghi nhận |
+| :--- | :--- |
+| Giao dịch thực (V14 Live, 22/12/2026) | Kiểm thử chuyển khoản 2.000 đ: loa đọc đúng số tiền, Dashboard cập nhật giao dịch. |
+| Nghe lại, đọc tổng, cảm biến và khởi động lại (V14 Live) | Đã kiểm tra nghe lại, tổng tiền trong ngày, phản ứng cảm biến và giữ lịch sử khi khởi động lại. |
+| Firmware ESP32 V14.7 (24/12/2026) | Đã nạp vào ESP32 và xác nhận cả năm nút đúng chức năng sau khi thay đổi nút số 5. |
+| Dashboard V14.8.2 | Đã cập nhật trên laptop; kiểm tra xuất Excel với dữ liệu mẫu, tổng tiền và số giao dịch đúng. |
+| Mô hình phần cứng | Đã lắp ráp màn hình, loa, cảm biến, nút nhấn và ESP32 trong vỏ in 3D. |
+| Điện thoại | Đã kiểm thử ghép nối và điều khiển trực tiếp trong các phiên bản trước; bản hiện tại giữ phương án kết nối cùng Wi-Fi. |
+| Kiểm tra dữ liệu lịch sử ở V13 | Nhập lại cùng một CSV, bỏ qua 27 bản ghi trùng và không làm thay đổi tổng tiền thử nghiệm 3.170.000 đ. Đây là kiểm thử nhập CSV lịch sử, không phải 27 giao dịch thực hoặc kiểm thử API V14.8.2. |
+
+Các kết quả trên ghi nhận những lần thử cụ thể; chưa dùng để kết luận độ ổn định dài hạn hoặc khả năng khôi phục sau sự cố mất Wi-Fi trong khi ESP32 vẫn được cấp nguồn. Nên dùng dữ liệu thử hoặc video đã che thông tin riêng khi trình diễn công khai.
+
+## Kết luận và hướng phát triển
+
+Mô hình đã kết hợp ESP32, cảm biến ánh sáng, màn hình, loa và các dịch vụ trên laptop để thông báo chuyển khoản bằng tiếng Việt, lưu trữ lịch sử và giám sát qua Node-RED Dashboard. Hệ thống cho thấy khả năng ứng dụng các giao thức IoT vào một nhu cầu thanh toán thực tế.
+
+**Hạn chế hiện tại:** cần laptop hoạt động để lấy dữ liệu, chạy Dashboard và tổng hợp giọng nói; cần Internet cho SePay và MQTT. Truy cập và điều khiển từ điện thoại giới hạn trong mạng Wi-Fi nội bộ. Đây là nguyên mẫu phục vụ học phần, chưa phải thiết bị thanh toán thương mại.
+
+**Hướng phát triển:** chuyển các dịch vụ sang một máy chủ hoặc thiết bị độc lập, sử dụng MQTT Broker riêng có xác thực, thiết kế mạch tích hợp và đánh giá khả năng hoạt động ổn định trong thời gian dài.
+
+## Video demo
+
+Video minh họa dự kiến gồm: kiểm tra loa và TFT, thực hiện các nút nhấn, quan sát BH1750 trên Dashboard, điều khiển từ điện thoại cùng Wi-Fi và quan sát dây nối qua mặt sau. Chỉ thêm liên kết video thật sau khi quay và kiểm tra không lộ thông tin thanh toán hoặc mã ghép nối.
 
 
 ## Tài liệu tham khảo
