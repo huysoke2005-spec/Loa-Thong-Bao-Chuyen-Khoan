@@ -259,8 +259,17 @@ Mô hình đã kết hợp ESP32, cảm biến ánh sáng, màn hình, loa và c
 
 ## Video demo
 
+### 1. Demo chuyển khoản và các nút nhấn trên thiết bị
 
 
+
+### 2. Demo giám sát và điều khiển qua Node-RED Dashboard
+
+
+
+### 3. Demo kết nối và điều khiển qua điện thoại
+
+https://github.com/user-attachments/assets/445fe024-aa09-4503-8a33-170b41ffd692
 
 ## Tài liệu tham khảo
 
