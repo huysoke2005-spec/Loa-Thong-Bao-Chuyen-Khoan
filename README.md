@@ -270,9 +270,9 @@ Loa-Thong-Bao-Chuyen-Khoan/
 1. **Chuẩn bị môi trường:** Máy tính Windows 10/11 đã cài Python 3, Node.js (từ bản 22 trở lên, hỗ trợ `node:sqlite`), Node-RED (`node-red-dashboard`), bộ giọng Piper tiếng Việt, VS Code kèm PlatformIO và tài khoản **SePay Live** đã liên kết tài khoản ngân hàng.
 2. **Cấu hình Wi-Fi và MQTT:** Tạo tệp cấu hình Wi-Fi (`wifi_config.h`) và sao chép `SourceCode/Mau-ESP32/include/broker_config.example.h` thành `broker_config.h` (sử dụng `mqtts://broker.emqx.io:8883` cùng bộ chứng chỉ gốc tích hợp sẵn).
 3. **Thiết lập lần đầu:** Chạy `SourceCode/1-Chuan-bi.cmd`, dán API Token SePay Live vào hộp thoại bảo mật và xác nhận số tài khoản nhận tiền để sinh thư mục cấu hình riêng `Rieng/` và mã QR cho thiết bị.
-4. **Nạp firmware cho ESP32:** Mở thư mục `Rieng/ESP32` trong VS Code, chọn **PlatformIO → Upload** *(không chọn Erase Flash)*. Sau khi nạp xong, quét thử mã QR hiển thị trên màn hình TFT bằng ứng dụng ngân hàng để kiểm tra đúng thông tin tài khoản.
+4. **Nạp firmware cho ESP32:** Mở thư mục `SourceCode/Rieng/ESP32` trong VS Code, chọn **PlatformIO → Upload** *(không chọn Erase Flash)*. Sau khi nạp xong, quét thử mã QR hiển thị trên màn hình TFT bằng ứng dụng ngân hàng để kiểm tra đúng thông tin tài khoản.
 5. **Khởi chạy hệ thống:** Chạy `SourceCode/2-Khoi-dong.cmd`, đợi cửa sổ dòng lệnh báo **SẴN SÀNG**, sau đó mở trình duyệt tại `http://127.0.0.1:1890/ui/` để theo dõi và điều khiển (có thể bấm **Kết nối điện thoại** để ghép thiết bị di động trong cùng mạng Wi-Fi).
-
+ 
 ## Kết luận và hướng phát triển
 
 Mô hình đã kết hợp ESP32, cảm biến ánh sáng, màn hình, loa và các dịch vụ trên laptop để thông báo chuyển khoản bằng tiếng Việt, lưu trữ lịch sử và giám sát qua Node-RED Dashboard. Hệ thống cho thấy khả năng ứng dụng các giao thức IoT vào một nhu cầu thanh toán thực tế.
