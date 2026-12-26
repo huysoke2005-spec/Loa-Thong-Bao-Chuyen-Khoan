@@ -247,6 +247,31 @@ Dashboard được bố trí thành các khu vực chính:
 
 <img width="600" alt="7" src="https://github.com/user-attachments/assets/02b37cb4-c30b-49fe-b603-fb67dd3c697f" />
 
+## Cấu trúc mã nguồn
+
+Dự án được tổ chức theo từng module chức năng riêng biệt, tách toàn bộ khóa và dữ liệu cá nhân vào thư mục `Rieng/` (đã loại trừ trong `.gitignore`):
+
+```text
+Loa-Thong-Bao-Chuyen-Khoan/
+├── Model3D/                         # File STL vỏ in 3D bản R1.1 (thân hở lưng, nóc, nẹp nút, kẹp loa) và phiếu in
+├── images/                          # Sơ đồ khối, sơ đồ chân và hình ảnh minh họa
+└── SourceCode/
+    ├── Mau-ESP32/                   # Firmware ESP32 (PlatformIO / Arduino)
+    │   ├── include/                 # broker_config.example.h (EMQX TLS + chứng chỉ gốc), money_vi.h, sample.h
+    │   └── src/                     # Chia module: main.cpp, display.h, network.h, lux_mqtt.h, dashboard.h, voice_vi.h, memory_v10.h
+    ├── Node-RED/                    # flows.json (MQTT EMQX 8883 + UDP 19168), xử lý API/SQLite và giao diện Dashboard (giao-dien/)
+    ├── giong/                       # Dịch vụ tổng hợp giọng nói tiếng Việt Piper TTS (maychu.py, am.py, chuanbi.py)
+    ├── chay.py, sepay_live.py       # Truy vấn SePay Live API (HTTPS), lọc giao dịch tiền vào, chống trùng và lưu SQLite
+    └── 0-Kiem-tra.cmd .. 3-Quen-token.cmd   # Các tập lệnh kiểm tra ngoại tuyến, thiết lập, khởi chạy và xóa token
+```
+
+## Hướng dẫn cài đặt và sử dụng
+
+1. **Chuẩn bị môi trường:** Máy tính Windows 10/11 đã cài Python 3, Node.js (từ bản 22 trở lên, hỗ trợ `node:sqlite`), Node-RED (`node-red-dashboard`), bộ giọng Piper tiếng Việt, VS Code kèm PlatformIO và tài khoản **SePay Live** đã liên kết tài khoản ngân hàng.
+2. **Cấu hình Wi-Fi và MQTT:** Tạo tệp cấu hình Wi-Fi (`wifi_config.h`) và sao chép `SourceCode/Mau-ESP32/include/broker_config.example.h` thành `broker_config.h` (sử dụng `mqtts://broker.emqx.io:8883` cùng bộ chứng chỉ gốc tích hợp sẵn).
+3. **Thiết lập lần đầu:** Chạy `SourceCode/1-Chuan-bi.cmd`, dán API Token SePay Live vào hộp thoại bảo mật và xác nhận số tài khoản nhận tiền để sinh thư mục cấu hình riêng `Rieng/` và mã QR cho thiết bị.
+4. **Nạp firmware cho ESP32:** Mở thư mục `Rieng/ESP32` trong VS Code, chọn **PlatformIO → Upload** *(không chọn Erase Flash)*. Sau khi nạp xong, quét thử mã QR hiển thị trên màn hình TFT bằng ứng dụng ngân hàng để kiểm tra đúng thông tin tài khoản.
+5. **Khởi chạy hệ thống:** Chạy `SourceCode/2-Khoi-dong.cmd`, đợi cửa sổ dòng lệnh báo **SẴN SÀNG**, sau đó mở trình duyệt tại `http://127.0.0.1:1890/ui/` để theo dõi và điều khiển (có thể bấm **Kết nối điện thoại** để ghép thiết bị di động trong cùng mạng Wi-Fi).
 
 ## Kết luận và hướng phát triển
 
